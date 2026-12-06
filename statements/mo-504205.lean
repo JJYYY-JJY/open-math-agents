@@ -1,25 +1,41 @@
 import Mathlib
 
 /-!
-# Zeros of the partial sums sum_{k=0}^n (-1)^k/(z-k)
+# Half-interval localization of zeros of the alternating partial fraction sum
 
 Source: https://mathoverflow.net/questions/504205
-Credit: @zarnab222-dev
 
-The question writes D_n(z) = sum_{k=0}^n (-1)^k/(z-k) = P_n(z)/Q_n(z) with Q_n(z) = prod_{k=0}^n (z-k), and states
-that, by a sign argument on the real axis, one can check that P_n has no real zeros.
-This states that claim for every n. Clearing denominators, the numerator is
-P_n(z) = sum_{k=0}^n (-1)^k prod_{j in {0..n}, j != k} (z - j), and the statement says P_n(x) is nonzero for every
-real x.
+The question concerns the nonreal zeros for n = 4m + 2. The numerator here
+is obtained by clearing the denominators of the alternating partial fraction
+sum. The upper-half-plane zeros specify the conjugate pairs.
 -/
+
+open Polynomial
+open scoped ComplexConjugate
 
 namespace OMA.S_mo_504205
 
-/-- The numerator `P_n` of `D_n = P_n / Q_n`. -/
-def P (n : ℕ) (x : ℝ) : ℝ :=
-  ∑ k ∈ Finset.range (n + 1), (-1) ^ k * ∏ j ∈ (Finset.range (n + 1)).erase k, (x - j)
+noncomputable def numerator (n : ℕ) : ℂ[X] :=
+  ∑ k ∈ Finset.range (n + 1), C ((-1 : ℂ) ^ k) *
+    ∏ j ∈ (Finset.range (n + 1)).erase k, (X - C (j : ℂ))
 
-theorem main : ∀ n : ℕ, ∀ x : ℝ, P n x ≠ 0 := by
+def UpperZero (n : ℕ) (z : ℂ) : Prop :=
+  (numerator n).eval z = 0 ∧ 0 < z.im
+
+def LeftRe (k : ℕ) (x : ℝ) : Prop := 2 * (k : ℝ) - 1 < x ∧ x < 2 * (k : ℝ) - 1 / 2
+
+def RightRe (n k : ℕ) (x : ℝ) : Prop := LeftRe k ((n : ℝ) - x)
+
+theorem main : ∀ (m : ℕ), 1 ≤ m → let n := 4 * m + 2
+    (∃! z, UpperZero n z ∧ z.re = (n : ℝ) / 2) ∧
+    (∀ k : ℕ, 1 ≤ k → k ≤ m →
+      (∃! z, UpperZero n z ∧ LeftRe k z.re) ∧
+      (∃! z, UpperZero n z ∧ RightRe n k z.re)) ∧
+    (∀ z : ℂ, UpperZero n z →
+      z.re = (n : ℝ) / 2 ∨
+      ∃ k : ℕ, 1 ≤ k ∧ k ≤ m ∧ (LeftRe k z.re ∨ RightRe n k z.re)) ∧
+    (∀ z : ℂ, UpperZero n z → UpperZero n ((n : ℂ) - conj z)) ∧
+    (∀ z : ℂ, (numerator n).eval z = 0 → ∃ u, UpperZero n u ∧ (z = u ∨ z = conj u)) := by
   sorry
 
 end OMA.S_mo_504205
