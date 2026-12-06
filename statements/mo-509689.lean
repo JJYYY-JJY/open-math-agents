@@ -93,12 +93,14 @@ def IsFreeCocompletion {C : Type*} [Category* C] (Φ : WeightClass.{v, u})
                   PreservesColimit (CategoryOfElements.π (Φ.weight i).functor ⋙ G) F'') →
               Nonempty (F' ≅ F'')
 
-/-- Does the assignment `A ↦ LucidPresheaf A` exhibit a free cocompletion
-under some class of weights? -/
+/-- Test the proposed uniform free cocompletion for locally small categories with
+a large object type. The universal property can be tested in categories of sets
+in the larger universe. -/
 theorem main :
-    ∃ (Φ : WeightClass.{v, u}),
-      ∀ (A : Type u) [Category.{v} A],
-        ∃ L : A ⥤ LucidPresheaf A, IsFreeCocompletion Φ L := by
+    ∃ (Φ : WeightClass.{0, 1}),
+      ∀ (A : Type 1) [Category.{0} A],
+        ∃ L : A ⥤ LucidPresheaf A,
+          IsFreeCocompletion.{0, 1, 1, 1, 0, 1, 2, 1} Φ L := by
   sorry
 
 end OMA.S_mo_509689
