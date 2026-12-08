@@ -1,0 +1,17 @@
+{
+  "id": "mse-3422648-weighted-pair-extremum",
+  "title": "A sharp 27/256 bound for a weighted pair sum",
+  "statement": "Let $a_1\\ge\\cdots\\ge a_n\\ge 0$ be rational and $\\sum_i a_i=1$. Is $\\sum_{1\\le i\\lt j\\le n}a_ia_j(a_i+a_j)(1-a_i)(1-a_j)\\le 27/256$, with equality exactly when the first four entries are $1/4$ and all other entries are zero?",
+  "why_open": "The original post conjectures the sharp bound and equality characterization. The discussion checks the two-variable case.",
+  "references": [
+    "https://math.stackexchange.com/questions/3422648/a-conjecture-on-this-inequality-which-i-couldnt-solve"
+  ],
+  "fields": [
+    "Analysis"
+  ],
+  "authors": [
+    "licheng"
+  ],
+  "year": 2019,
+  "proposer": "JJYYY-JJY"
+}
