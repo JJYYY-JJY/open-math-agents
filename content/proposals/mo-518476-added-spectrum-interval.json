@@ -1,0 +1,18 @@
+{
+  "id": "mo-518476-added-spectrum-interval",
+  "title": "A spectral interval created by a triangular-lattice line defect",
+  "statement": "For every positive strength A, add the potential A on the row with second coordinate zero to the nearest-neighbor adjacency operator on the triangular lattice. Does the perturbed spectrum contain an interval absent from the unperturbed spectrum? More precisely, does the difference contain (max(6,A-2), 2+sqrt(A^2+16)]?",
+  "why_open": "The source asks whether the binary line potential adds more than a single spectral value. The MathOverflow question and its earlier Mathematics Stack Exchange version have no posted solution. The proposed interval makes the requested spectral difference explicit.",
+  "references": [
+    "https://mathoverflow.net/questions/518476/spectrum-of-discrete-schrodinger-operator-on-the-triangular-lattice-with-a-binar",
+    "https://math.stackexchange.com/questions/5156223/spectrum-of-discrete-schrodinger-operator-on-the-triangular-lattice-with-a-binar"
+  ],
+  "fields": [
+    "Analysis"
+  ],
+  "proposer": "JJYYY-JJY",
+  "authors": [
+    "Keen-ameteur"
+  ],
+  "year": 2026
+}
