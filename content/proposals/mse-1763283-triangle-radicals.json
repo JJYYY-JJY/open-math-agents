@@ -1,0 +1,19 @@
+{
+  "id": "mse-1763283-triangle-radicals",
+  "title": "The exact greatest common divisor of area coefficients of integer triangles",
+  "statement": "Fix a positive squarefree integer $r$. Over all nondegenerate integer-sided triangles whose area $A$ satisfies $4A=a\\sqrt{r}$ for a positive integer $a$, is the greatest common divisor of the coefficients $a$ equal to $G_{r\\bmod 12}$, where $(G_1,\\ldots,G_{12})=(24,8,1,0,8,8,3,0,8,24,1,0)$ and residue zero corresponds to index $12$?",
+  "why_open": "Ed Pegg asks for the exact greatest common divisor after testing many integer triangles. The discussion suggests small-modulus and parametric approaches and gives a partial construction.",
+  "references": [
+    "https://math.stackexchange.com/questions/1763283/integer-triangle-radicals-conjecture",
+    "https://community.wolfram.com/t/triangle-radicals/8453"
+  ],
+  "fields": [
+    "Number Theory",
+    "Geometry"
+  ],
+  "authors": [
+    "Ed Pegg"
+  ],
+  "year": 2016,
+  "proposer": "JJYYY-JJY"
+}
