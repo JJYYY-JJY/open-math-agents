@@ -1,0 +1,13 @@
+{
+  "id": "mse-4701036-area-triangle-bounds",
+  "title": "Area-dependent bounds for the ordered triangle inequalities",
+  "statement": "Let $a\\le b\\le c$ be the side lengths of a nondegenerate triangle with area $A$ and semiperimeter $s$. Do $c+a-b\\ge16A^2/s^3$ and $b+c-a\\ge18A^2/s^3$ always hold? If the triangle is right, do the three ordered differences $a+b-c$, $c+a-b$, and $b+c-a$ have the respective lower bounds $(6+4\\sqrt 2)A^2/s^3$, $(11+5\\sqrt 5)A^2/s^3$, and $(14+10\\sqrt 2)A^2/s^3$? Can equality in the first and third right-triangle bounds occur in a nondegenerate triangle?",
+  "why_open": "The original question proposes the second and third general bounds from numerical experiments. It also conjectures three improved constants for right triangles and discusses equality. The first general bound has a proof in a separate thread.",
+  "references": [
+    "https://math.stackexchange.com/questions/4701036/conjecture-explicit-lower-bounds-for-triangle-inequalities"
+  ],
+  "fields": ["Geometry", "Analysis"],
+  "authors": ["Nilotpal Kanti Sinha"],
+  "year": 2023,
+  "proposer": "JJYYY-JJY"
+}
