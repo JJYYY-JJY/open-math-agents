@@ -1,0 +1,18 @@
+{
+  "id": "mse-4422364-ordered-cyclic-refinement",
+  "title": "Two ordered cyclic rational inequalities",
+  "statement": "For $x\\ge y\\ge z\\gt 0$, is $\\sum_{\\mathrm{cyc}}\\frac{214x^4}{133x^3+81y^3}\\ge\\frac{x+y+z}{12}+\\sum_{\\mathrm{cyc}}\\left(\\frac{13x^4}{8x^3+5y^3}-\\frac14\\left(x-\\frac{2yx}{2y+x}\\right)\\right)\\ge x+y+z$?",
+  "why_open": "The original post asks for both comparisons with the intermediate expression and offers partial approaches. The related question asks for the weaker inequality between the outer expressions.",
+  "references": [
+    "https://math.stackexchange.com/questions/4422364/conjecture-about-sum-cyc-frac214x4133x3-81y3-ge-fracxyz12",
+    "https://math.stackexchange.com/questions/3709646/prove-that-sum-mathrmcyc-frac214x4133x3-81y3-ge-x-y-z-for"
+  ],
+  "fields": [
+    "Analysis"
+  ],
+  "authors": [
+    "Barackouda"
+  ],
+  "year": 2022,
+  "proposer": "JJYYY-JJY"
+}
