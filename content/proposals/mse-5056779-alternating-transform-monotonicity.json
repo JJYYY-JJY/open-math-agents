@@ -1,0 +1,19 @@
+{
+  "id": "mse-5056779-alternating-transform-monotonicity",
+  "title": "Monotonicity of an alternating geometric-scale transform",
+  "statement": "For a real-analytic function $f$ and $a>0$, let $T_f(a,q)=sum_{kge0}(f(aq^{2k})-f(aq^{2k+1}))$ for $0le qlt1$. Is $T_f(a,cdot)$ decreasing on $[0,1)$ if and only if $f$ is increasing on $[0,a]$?",
+  "why_open": "The original post conjectures the equivalence from numerical tests and observations about derivatives at the endpoints. The preceding discussion establishes a limit as q approaches 1, while the exact monotonicity question has no resolution in either public thread.",
+  "references": [
+    "https://math.stackexchange.com/questions/5056779/proving-a-conjecture-on-a-unusual-transformation",
+    "https://math.stackexchange.com/questions/5056146"
+  ],
+  "fields": [
+    "Analysis",
+    "Real Functions"
+  ],
+  "authors": [
+    "user"
+  ],
+  "year": 2025,
+  "proposer": "JJYYY-JJY"
+}
