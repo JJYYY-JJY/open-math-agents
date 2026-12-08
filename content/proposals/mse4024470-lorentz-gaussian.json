@@ -1,0 +1,18 @@
+{
+  "id": "mse4024470-lorentz-gaussian",
+  "title": "Does the proposed Gaussian-weighted proper-time inequality hold for timelike paths?",
+  "statement": "A proposed inequality applies to future-directed timelike paths in a diagonal Lorentzian metric. Consider its flat $1+1$-dimensional case, with line element $dT^2-dX^2$. Let a differentiable path $(T(u),X(u))$, $u\\ge0$, satisfy $T'(u)>|X'(u)|$ and let its proper time\n$$s(u)=\\int_0^u\\sqrt{T'(v)^2-X'(v)^2}\\,dv$$\ntend to $\\infty$. Assume the weighted velocity integrals converge. Must the proposed inequality\n$$\\left(\\int_0^\\infty e^{-\\alpha r^2}\\,dr\\right)^2\\ge\n\\left(\\int_0^\\infty e^{-\\alpha s(u)^2}T'(u)\\,du\\right)^2\n-\\left(\\int_0^\\infty e^{-\\alpha s(u)^2}X'(u)\\,du\\right)^2$$\nhold for every $\\alpha>0$? In this metric, the $s'$ and $s$ in the original question coincide.",
+  "why_open": "There are no answers to the revised Lorentzian inequality. The linked earlier post asks about an identity rather than the inequality and also has no answers. The conjecture explicitly allows the constant diagonal metric used here.",
+  "references": [
+    "https://math.stackexchange.com/questions/4024470"
+  ],
+  "fields": [
+    "Differential Geometry",
+    "Measure & Integration"
+  ],
+  "authors": [
+    "More Anonymous"
+  ],
+  "year": 2021,
+  "proposer": "JJYYY-JJY"
+}
