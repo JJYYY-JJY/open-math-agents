@@ -1,0 +1,18 @@
+{
+  "id": "mo-518368-squarefree-classification",
+  "title": "Bipartiteness of binomial graphs over finite residue rings",
+  "statement": "For a positive integer N, every symmetric loopless graph obtained by projecting a finite system of binomial equations over Z/NZ onto two vertex coordinates is bipartite if and only if N is squarefree.",
+  "why_open": "The source asks separately whether a non-bipartite example exists for prime, squarefree, and other moduli. The classification gives all three answers.",
+  "references": [
+    "https://mathoverflow.net/questions/518368/non-bipartite-graphs-from-binomial-polynomials-over-finite-rings"
+  ],
+  "fields": [
+    "Graph Theory",
+    "Commutative Algebra"
+  ],
+  "proposer": "JJYYY-JJY",
+  "authors": [
+    "joro"
+  ],
+  "year": 2026
+}
