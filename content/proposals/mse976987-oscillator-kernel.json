@@ -1,0 +1,18 @@
+{
+  "id": "mse976987-oscillator-kernel",
+  "title": "Does the unequal-time reflected oscillator matrix have nullity two when singular?",
+  "statement": "Let $n\\ge1$, let $\\Omega=\\operatorname{diag}(\\omega_1,\\ldots,\\omega_n)$ with all $\\omega_j>0$, and let $P$ be an invertible real $n\\times n$ matrix. Define\n$$Q_1(t)=\\begin{pmatrix}\\cos(\\Omega t)&\\Omega^{-1}\\sin(\\Omega t)\\\\-\\Omega\\sin(\\Omega t)&\\cos(\\Omega t)\\end{pmatrix},\\qquad Q_2=\\operatorname{diag}(I_n,P^{-1}\\operatorname{diag}(1,\\ldots,1,-1)P),$$\nwith trigonometric functions applied to the diagonal entries. Put $A(t_1,t_2)=Q_2Q_1(t_2)Q_2Q_1(t_1)-I_{2n}$. Is it true that for almost every $t_1>0$ and every $t_2>0$ for which $\\det A(t_1,t_2)=0$, the kernel of $A(t_1,t_2)$ has dimension two?",
+  "why_open": "This is the unequal-time extension and the product matrix in the edited question. The original unequal-time thread has no answers or comments, and no resolution of this extension was found.",
+  "references": [
+    "https://math.stackexchange.com/questions/976987"
+  ],
+  "fields": [
+    "Linear Algebra",
+    "Dynamical Systems"
+  ],
+  "authors": [
+    "anderstood"
+  ],
+  "year": 2014,
+  "proposer": "JJYYY-JJY"
+}
