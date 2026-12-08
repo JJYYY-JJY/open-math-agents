@@ -1,0 +1,18 @@
+{
+  "id": "mse-3431835-ellipsoid-orthants",
+  "title": "A containing orthant for unit-diagonal ellipsoids",
+  "statement": "Let $A$ be a real symmetric positive definite $n \\times n$ matrix with $A_{ii}=1$. Does there exist an orthant $Q$ such that every $x\\in Q$ with $|x_i|\\ge 1$ for every $i$ and $x^{\\mathsf T}Ax=n^2$ satisfies $\\sum_i x_i^2\\le n^2$?",
+  "why_open": "The original post conjectures a containing orthant and gives supporting examples. It explains the domain by requiring each coordinate to have absolute value at least one. The linked real-polarization question concerns an extremizer of the coordinate product.",
+  "references": [
+    "https://math.stackexchange.com/questions/3431835/how-can-we-prove-or-disprove-this-conjecture-on-a-family-of-ellipsoids"
+  ],
+  "fields": [
+    "Geometry",
+    "Linear Algebra"
+  ],
+  "authors": [
+    "user247435"
+  ],
+  "year": 2019,
+  "proposer": "JJYYY-JJY"
+}
