@@ -1,0 +1,19 @@
+{
+  "id": "arxiv-2610-34300-capture-time",
+  "title": "The capture offset for Finch’s four-cycle recurrence for delays at least three",
+  "statement": "Let $k\\ge3$ with $k\\equiv2$ or $3\\pmod 4$. In $\\mathbb Z/3\\mathbb Z$, take $x_1=\\cdots=x_{k-1}=0$, $x_k=1$ and $x_n=x_{n-1}+x_{n-k}^2$ for $n\\ge k+1$. Assume the eventual period is four. Put $G=\\lceil(k-1)/4\\rceil$. Let $z$ be the earliest endpoint of a block starting at $s\\ge k+1$ whose only zeros are at $s,s+4,\\ldots,s+4G=z$. Let $\\mu$ be the least nonnegative integer with $x_{n+4}=x_n$ for every $n\\gt\\mu$. Must $z-\\mu=6$?",
+  "why_open": "Finch gives the capture criterion and reports the offset for several delays at least three in Conjecture 23. A published Lean certificate refutes the unrestricted conjecture at delay two and explicitly leaves the corrected law for all delays at least three open.",
+  "references": [
+    "https://arxiv.org/html/2610.34300v1#S7",
+    "https://www.trureturing.org/research/finch-2026-conjecture-23-capture-offset/"
+  ],
+  "fields": [
+    "Dynamical Systems",
+    "Number Theory"
+  ],
+  "authors": [
+    "Steven Finch"
+  ],
+  "year": 2026,
+  "proposer": "JJYYY-JJY"
+}
