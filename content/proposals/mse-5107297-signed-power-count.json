@@ -1,0 +1,19 @@
+{
+  "id": "mse-5107297-signed-power-count",
+  "title": "The eventual number of distinct signed power sums",
+  "statement": "For a fixed positive integer $k$, let $A_n(k)$ count the distinct sums $\\pm1^k\\pm2^k\\cdots\\pm n^k$. Let $a_k$ be the number of positive integers that are not finite sums of distinct positive $k$th powers. Is $A_n(k)=1+\\sum_{i=1}^n i^k-2a_k$ for every sufficiently large $n$?",
+  "why_open": "The original conjectures the exact eventual correction to the parity upper bound. The comments identify the count of globally omitted integers and the upper bound, without accounting for all omissions in the finite prefixes.",
+  "references": [
+    "https://math.stackexchange.com/questions/5107297/the-number-of-distinct-possible-values-of-pm-1k-pm-2k-pm-cdots-pm-nk",
+    "https://msp.org/pjm/1964/14-1/pjm-v14-n1-p10-s.pdf"
+  ],
+  "fields": [
+    "Number Theory",
+    "Combinatorics"
+  ],
+  "authors": [
+    "John C"
+  ],
+  "year": 2025,
+  "proposer": "JJYYY-JJY"
+}
