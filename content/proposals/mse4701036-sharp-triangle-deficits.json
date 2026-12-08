@@ -1,0 +1,18 @@
+{
+  "id": "mse4701036-sharp-triangle-deficits",
+  "title": "Area bounds for the deficits of ordered triangles and right triangles",
+  "statement": "Let $a\\le b\\le c$ be the side lengths of a nondegenerate triangle with semiperimeter $s$ and area $A$. Are $c+a-b\\ge16A^2/s^3$ and $b+c-a\\ge18A^2/s^3$? For right triangles, does the same form of bound hold for $a+b-c$, $c+a-b$, and $b+c-a$ with constants $6+4\\sqrt2$, $11+5\\sqrt5$, and $14+10\\sqrt2$, respectively?",
+  "why_open": "These are inequalities (2) through (6) from the original question. The question links a proof of inequality (1), so it is excluded. The thread has no answers. Its single comment does not prove these bounds, and no previous proof of the exact bounds was located.",
+  "references": [
+    "https://math.stackexchange.com/questions/4701036"
+  ],
+  "fields": [
+    "Geometry",
+    "Analysis"
+  ],
+  "authors": [
+    "Nilotpal Kanti Sinha"
+  ],
+  "year": 2023,
+  "proposer": "JJYYY-JJY"
+}
