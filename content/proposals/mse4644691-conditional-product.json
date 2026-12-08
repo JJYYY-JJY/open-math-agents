@@ -1,0 +1,18 @@
+{
+  "id": "mse4644691-conditional-product",
+  "title": "Are two probability gains simultaneously positive in some state?",
+  "statement": "Let $L_j,Z_i,x_{ji}\\in(0,1)$ and $Q_i>0$ be finite arrays with $\\sum_jL_j=\\sum_iZ_i=1$, $\\sum_ix_{ji}=1$ for each $j$, and $\\sum_jL_jx_{ji}=Z_i$ for each $i$. Assume the rows $x_j$ are pairwise distinct and none equals $Z$. Write $f_q(p)=p^2/(p+q)$, $A_j=\\sum_i(f_{Q_i}(x_{ji})-x_{ji}Z_i/(Z_i+Q_i))$, and $B_j=\\sum_i(f_{Q_i}(x_{ji})-f_{Q_i}(Z_i))$. Must $\\sum_jL_j A_jB_j>0$? Must some state $j$ have both $A_j>0$ and $B_j>0$?",
+  "why_open": "The linked question asks for these two assertions explicitly. It has no answers or comments. No prior proof or disproof for these exact gain functions was located.",
+  "references": [
+    "https://math.stackexchange.com/questions/4644691"
+  ],
+  "fields": [
+    "Probability",
+    "Analysis"
+  ],
+  "authors": [
+    "Spencer Dylan Pantoja"
+  ],
+  "year": 2023,
+  "proposer": "JJYYY-JJY"
+}
