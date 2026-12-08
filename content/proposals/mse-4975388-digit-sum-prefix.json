@@ -1,0 +1,18 @@
+{
+  "id": "mse-4975388-digit-sum-prefix",
+  "title": "A proposed upper bound on divisible digit sums in an initial interval",
+  "statement": "For positive integers $N$ and $m$, is the number of $a\\in\\{1,\\ldots,N\\}$ whose decimal digit sum is divisible by $m$ at most $\\lfloor N/m\\rfloor$?",
+  "why_open": "This is the distinct follow-up conjecture that the author states in the comments after the original moving-window formula is refuted. The comments leave the prefix bound unanswered.",
+  "references": [
+    "https://math.stackexchange.com/questions/4975388/my-problem-has-related-to-digit-sum"
+  ],
+  "fields": [
+    "Number Theory",
+    "Combinatorics"
+  ],
+  "authors": [
+    "tait1k27"
+  ],
+  "year": 2024,
+  "proposer": "JJYYY-JJY"
+}
