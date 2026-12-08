@@ -1,0 +1,18 @@
+{
+  "id": "mse-4850252-nine-ratios",
+  "title": "Cardinalities of nine ratios in the unit interval",
+  "statement": "For nonzero reals $a_1,a_2,a_3$, let $S$ consist of the three numbers $1/a_i$ and the six ratios $(1-a_i)/a_j$ with $i\\ne j$. Is the set of possible cardinalities of $S\\cap[0,1]$ exactly $\\{0,1,2,3,4,5,6\\}$? Determine the possible cardinalities for $S\\cap(0,1)$ as well.",
+  "why_open": "The author conjectures the range of cardinalities. The discussion leaves the general sign case and the strict interval question open.",
+  "references": [
+    "https://math.stackexchange.com/questions/4850252/what-are-the-maximum-number-of-solutions-to-a-system-of-non-linear-inequalities"
+  ],
+  "fields": [
+    "Combinatorics",
+    "General Algebra"
+  ],
+  "authors": [
+    "SRobertJames"
+  ],
+  "year": 2024,
+  "proposer": "JJYYY-JJY"
+}
