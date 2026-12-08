@@ -1,0 +1,18 @@
+{
+  "id": "mse4545683-dirichlet-sign-interval",
+  "title": "Does this finite Dirichlet sum have exactly one interval of negative values?",
+  "statement": "For integers $m\\ge2$ and $n\\ge1$, define $F_n(a)=\\sum_{j=1}^n\\bigl((m-1)/((m-1)n+j)^a-(m+1)/(mn+j)^a\\bigr)$. For each $m,n$, are there reals $1\\lt A\\lt B$ such that $F_n(a)-F_{n+1}(a)\\lt0$ holds exactly for $a\\in(A,B)$ among nonnegative real $a$?",
+  "why_open": "The linked post states the conjecture explicitly. There are no answers. The author confirms the coefficient m+1 in comments. The other comments do not give a proof or disproof, and no previous resolution was located.",
+  "references": [
+    "https://math.stackexchange.com/questions/4545683"
+  ],
+  "fields": [
+    "Analysis",
+    "Sequences & Series"
+  ],
+  "authors": [
+    "MathGuy"
+  ],
+  "year": 2022,
+  "proposer": "JJYYY-JJY"
+}
