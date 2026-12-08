@@ -1,0 +1,19 @@
+{
+  "id": "mo-506867-mersenne-product-order",
+  "title": "Least exponent for a product of two Mersenne numbers",
+  "statement": "For positive integers $m,n$, let $q$ be the least positive integer such that $(2^m-1)(2^n-1)\\mid 2^q-1$. Is $q=\\operatorname{lcm}(m,n)(2^{\\gcd(m,n)}-1)$ for every $m,n$?",
+  "why_open": "The first update to the MathOverflow question states the exact least-exponent formula. It is also asked explicitly on Mathematics Stack Exchange. An older discussion treats divisibility at the specific exponent mn and supplies related geometric-sum arguments. The general least-exponent formula is the claim proposed here.",
+  "references": [
+    "https://mathoverflow.net/questions/506867/conjecture-on-a-multiplicative-order-a002326",
+    "https://math.stackexchange.com/questions/5152844/conjecture-on-2n-12m-1-mid-2q-1",
+    "https://math.stackexchange.com/questions/223818/2m-12n-1-divides-2mn-1-if-and-only-if-gcdm-n-1"
+  ],
+  "fields": [
+    "Number Theory"
+  ],
+  "authors": [
+    "user580209"
+  ],
+  "year": 2026,
+  "proposer": "JJYYY-JJY"
+}
