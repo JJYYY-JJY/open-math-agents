@@ -1,0 +1,18 @@
+{
+  "id": "mse-3641451-cyclic-arcsec",
+  "title": "Bounds for a cyclic sum of inverse secants",
+  "statement": "For $a,b,c\\gt\\sqrt{3}$ define $f(a,b,c)=\\frac{a^2+b^2-c^2-(abc)^2}{2ab(1-c^2)}$. Is $\\pi\\le \\operatorname{arcsec}(f(a,b,c))+\\operatorname{arcsec}(f(b,c,a))+\\operatorname{arcsec}(f(c,a,b))\\le 3\\pi/2$? Use the principal inverse secant $\\operatorname{arcsec}(t)=\\arccos(1/t)$.",
+  "why_open": "The post gives the trigonometric bounds as a conjecture. Its discussion asks about the geometric motivation.",
+  "references": [
+    "https://math.stackexchange.com/questions/3641451/conjecture-pi-le-sum-cyc-operatornamearcsecfa-b-c-le3-pi-2-where-f"
+  ],
+  "fields": [
+    "Geometry",
+    "Analysis"
+  ],
+  "authors": [
+    "Kapes Mate (posted on behalf of the questioner)"
+  ],
+  "year": 2020,
+  "proposer": "JJYYY-JJY"
+}
