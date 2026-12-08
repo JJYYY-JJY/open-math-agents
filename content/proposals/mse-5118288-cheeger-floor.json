@@ -1,0 +1,14 @@
+{
+  "id": "mse-5118288-cheeger-floor",
+  "title": "The rounded Cheeger bound for Pareto-efficient cut loads",
+  "statement": "Let $G=(V,E)$ be a finite simple graph with $|V|\\ge2$, and write $k=\\lfloor |V|/2\\rfloor$. Define $P_G=\\{x\\in\\mathbb R_{\\ge0}^{V}:\\sum_{v\\in S}x_v\\le |\\partial_G S|\\text{ for all }|S|\\le k\\}$ and let $h(G)$ be the minimum of $|\\partial_GS|/|S|$ over $1\\le |S|\\le k$. A point $x\\in P_G$ is Pareto-efficient if every $y\\in P_G$ satisfying $y_v\\ge x_v$ for all $v$ is equal to $x$. Must every Pareto-efficient $x$ satisfy $\\sum_{v\\in V}x_v\\ge k h(G)$?",
+  "why_open": "The MathOverflow discussion gives counterexamples to the earlier bound with the coefficient |V|/2. The author then poses the rounded version as Conjecture B and asks for a proof or counterexample in a separate post.",
+  "references": [
+    "https://math.stackexchange.com/questions/5118288/conjecture-involving-the-cheeger-constant-of-a-graph",
+    "https://mathoverflow.net/questions/506070/conjecture-involving-the-cheeger-constant-of-a-graph"
+  ],
+  "fields": ["Graph Theory", "Combinatorics"],
+  "authors": ["jinni"],
+  "year": 2025,
+  "proposer": "JJYYY-JJY"
+}
