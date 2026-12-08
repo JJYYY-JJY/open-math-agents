@@ -1,0 +1,18 @@
+{
+  "id": "mse-4481458-cyclic-radical-bound",
+  "title": "An upper bound for a cyclic sum of radicals",
+  "statement": "Let $n\\ge 4$ and $a_1,\\ldots,a_n\\gt 0$, with $a_{n+1}=a_1$. Is $\\sum_{i=1}^{n}\\sqrt{\\frac{a_i^2}{a_i^2+a_{i+1}^2}}\\le n-1$?",
+  "why_open": "The original question conjectures the bound for every n at least four. The linked discussion establishes the four-variable case and discusses an approach to general n.",
+  "references": [
+    "https://math.stackexchange.com/questions/4481458/conjecture-sum-i-1n-sqrt-fraca-i2a-i12a-i2-leq-n-1",
+    "https://math.stackexchange.com/questions/4456286/prove-that-fraca-sqrta2b2-fracb-sqrtb2c2-fracc-sqrtc2"
+  ],
+  "fields": [
+    "Analysis"
+  ],
+  "authors": [
+    "Barackouda"
+  ],
+  "year": 2022,
+  "proposer": "JJYYY-JJY"
+}
