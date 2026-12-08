@@ -1,0 +1,19 @@
+{
+  "id": "mse-4952916-palindromic-center",
+  "title": "Sharp middle coefficient of a real-rooted palindromic polynomial",
+  "statement": "For a monic real-rooted palindromic polynomial $P$ of degree $2n$ with $n\\ge1$, let $a_n$ be its middle coefficient. Is the minimum of $|a_n|$ attained by $(x-1)^n(x+1)^n$ if $n$ is even and $(x-1)^{n+1}(x+1)^{n-1}$ if $n$ is odd? The absolute value on the proposed extremizer is understood from the examples in the original question.",
+  "why_open": "The original post asks for the sharp lower bound. The earlier linked argument gives the bound 2 in the preceding question.",
+  "references": [
+    "https://math.stackexchange.com/questions/4952916/maximal-lower-bound-of-a-n-the-coefficient-of-xn-in-a-2n-degree-symmet",
+    "https://math.stackexchange.com/questions/4949873/prove-px-x2022a-2021x2021a-2020x2020-dotsa-1x1-can-not-hav"
+  ],
+  "fields": [
+    "General Algebra",
+    "Combinatorics"
+  ],
+  "authors": [
+    "Psychomath"
+  ],
+  "year": 2024,
+  "proposer": "JJYYY-JJY"
+}
