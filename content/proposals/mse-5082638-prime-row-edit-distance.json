@@ -1,0 +1,18 @@
+{
+  "id": "mse-5082638-prime-row-edit-distance",
+  "title": "Levenshtein distance between rows of a prime multiplication table",
+  "statement": "Fix a prime $p$ and list the nonzero residues modulo $p$ in the order $1,2,\\ldots,p-1$. For $a\\in(\\mathbb{Z}/p\\mathbb{Z})^\\times$, the multiplication row is the word $(a,2a,\\ldots,(p-1)a)$ in that order. For any distinct nonzero residues $a$ and $b$, is the Levenshtein distance between their two rows exactly $p-1$? Each insertion, deletion, and substitution has cost one.",
+  "why_open": "The original question conjectures the exact distance for the standard residue order and reports computational checks. Its discussion clarifies the dependence on the order of the columns.",
+  "references": [
+    "https://math.stackexchange.com/questions/5082638/conjecture-about-the-levenshtein-difference-of-prime-multplicative-groups-mod-p"
+  ],
+  "fields": [
+    "Combinatorics",
+    "Number Theory"
+  ],
+  "authors": [
+    "Dair"
+  ],
+  "year": 2025,
+  "proposer": "JJYYY-JJY"
+}
