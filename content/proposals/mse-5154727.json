@@ -1,0 +1,11 @@
+{
+  "id": "mse-5154727",
+  "title": "Constrained width of a convex polyhedron",
+  "statement": "Let K be a full-dimensional bounded convex polyhedron in Euclidean three-space. Fix a point P and a distance δ. Among all pairs of parallel supporting planes of K whose midplane is at distance δ from P, suppose at least one admissible pair exists. Must some admissible pair of minimum separation have one supporting plane containing an edge of K and the other meeting K at exactly one vertex?",
+  "why_open": "The source asks specifically about prescribing the offset of the midplane. The usual vertex–face or edge–edge theorem for unconstrained width permits the midplane to move freely. The source has no posted answer to the constrained question.",
+  "references": [
+    "https://math.stackexchange.com/questions/5154727/constrained-width-of-a-polyhedron"
+  ],
+  "fields": ["Convex & Discrete Geometry", "Geometry"],
+  "proposer": "JJYYY-JJY"
+}
