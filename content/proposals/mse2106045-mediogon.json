@@ -1,0 +1,17 @@
+{
+  "id": "mse2106045-mediogon",
+  "title": "Does every attainable midpoint polygon with evenly many vertices have a simple preimage?",
+  "statement": "For a polygon with an even number of vertices, take the midpoints of its consecutive edges in cyclic order. Suppose a given polygon with distinct vertices is obtained as such a midpoint polygon from some polygon with distinct vertices, allowing crossings in that preimage. Must it also be the midpoint polygon of a simple polygon?",
+  "why_open": "This is the stated conjecture for even polygons. The thread has no answers. The comments refer to a deleted related question without providing a resolution. No existing answer to this exact conjecture was located.",
+  "references": [
+    "https://math.stackexchange.com/questions/2106045"
+  ],
+  "fields": [
+    "Geometry"
+  ],
+  "authors": [
+    "Jack M"
+  ],
+  "year": 2017,
+  "proposer": "JJYYY-JJY"
+}
