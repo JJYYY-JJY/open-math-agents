@@ -1,0 +1,18 @@
+{
+  "id": "mse4769349-zonohedron-projection",
+  "title": "Does a generic orthogonal projection of a zonohedron have twice the generator count minus four crossings?",
+  "statement": "Let a full-dimensional zonohedron in three-dimensional Euclidean space be the Minkowski sum of $n$ segments with pairwise nonparallel directions. Orthogonally project its edges to a plane so that no edge collapses and no two projected edges overlap along an interval. A crossing is a point common to the relative interiors of two distinct projected edges. Must the number of crossing points be $2(n-2)$?",
+  "why_open": "This is the forward conjecture in the linked post, specialized to nonparallel generating directions so the generator count is unambiguous. The thread has no answers. The author suspects counterexamples but gives none, and the linked question in a comment concerns rhombus tilings. No existing resolution of the forward claim was located.",
+  "references": [
+    "https://math.stackexchange.com/questions/4769349"
+  ],
+  "fields": [
+    "Geometry",
+    "Combinatorics"
+  ],
+  "authors": [
+    "Akiva Weinberger"
+  ],
+  "year": 2023,
+  "proposer": "JJYYY-JJY"
+}
