@@ -1,0 +1,18 @@
+{
+  "id": "mse1613463-mixture-power-sum",
+  "title": "A power-sum inequality for a two-component mixture",
+  "statement": "For positive sequences $p_i,q_i$ and $0\\le t\\le1$, let $m_i=t p_i+(1-t)q_i$ and $K_{ij}=t p_i p_j+(1-t)q_i q_j$. For $1\\le r\\le2$, must $\\sum_{i,j}K_{ij}^r\\ge (\\sum_i m_i^r)^2$?",
+  "why_open": "The author gives the two endpoint exponents and conjectures the intervening inequality, with simulation evidence. The original question has no answer or comment proving the interior range.",
+  "references": [
+    "https://math.stackexchange.com/questions/1613463"
+  ],
+  "fields": [
+    "Analysis",
+    "Probability"
+  ],
+  "authors": [
+    "yunixc"
+  ],
+  "year": 2016,
+  "proposer": "JJYYY-JJY"
+}
