@@ -1,0 +1,18 @@
+{
+  "id": "mse2637583-taylor-remainder-radii",
+  "title": "Taylor remainder comparison by normalized distance to the expansion center",
+  "statement": "Let $f$ be real or complex analytic on an open set $U$ and let $p,q,x\\in U$. Let $r_p,r_q$ be the radii of convergence of the Taylor series about $p,q$ respectively, and assume $x$ is inside both disks of convergence. Let $P_n,Q_n$ be the absolute errors of their Taylor polynomials of degree $n$ at $x$. Does $|x-p|/r_p\\lt |x-q|/r_q$ imply $P_n=o(Q_n)$?",
+  "why_open": "The source explicitly conjectures the implication. The question has no answers, and the public comments discuss the meaning of the radii and possible approaches without proving or refuting the inequality.",
+  "references": [
+    "https://math.stackexchange.com/questions/2637583"
+  ],
+  "fields": [
+    "Analysis",
+    "Complex Analysis"
+  ],
+  "authors": [
+    "Fallen Apart"
+  ],
+  "year": 2018,
+  "proposer": "JJYYY-JJY"
+}
