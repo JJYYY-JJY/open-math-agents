@@ -1,0 +1,19 @@
+{
+  "id": "mse4952916-palindromic-middle",
+  "title": "Sharp middle coefficient bound for real-rooted palindromic polynomials",
+  "statement": "Among all real monic palindromic polynomials of degree $2n$ with only real roots, the minimum of the absolute value of the coefficient of $X^n$ is attained at\n$$\n(X-1)^{2\\lceil n/2\\rceil}(X+1)^{2\\lfloor n/2\\rfloor}.\n$$\nIn particular this is $(X-1)^n(X+1)^n$ for even $n$ and $(X-1)^{n+1}(X+1)^{n-1}$ for odd $n$, as conjectured.",
+  "why_open": "The source poses the sharp bound and gives extremal examples at small degrees. It has no answers or comments. Its predecessor only established the general lower bound of 2. Cosine coefficient extraction and a monotone balancing argument establish both the optimum and its attainment.",
+  "references": [
+    "https://math.stackexchange.com/questions/4952916",
+    "https://math.stackexchange.com/a/4951848"
+  ],
+  "fields": [
+    "General Algebra",
+    "Complex Analysis"
+  ],
+  "proposer": "JJYYY-JJY",
+  "authors": [
+    "Psychomath"
+  ],
+  "year": 2024
+}
