@@ -1,0 +1,21 @@
+{
+  "id": "oeis-a225918-shift-three",
+  "title": "Exact recurrence and limits of the shift-three harmonic blocks",
+  "statement": "For $u\\le v$ write $B(u,v)=\\sum_{k=u+1}^{v}1/(k+3)$. Set $a(1)=1$ and choose $a(2)$ as the first $k>1$ with $B(1,k)>1$. For $n\\ge1$, define $a(n+2)$ as the least $k>a(n+1)$ with $B(a(n+1),k)>B(a(n),a(n+1))$.\n\nKimberling's recurrence conjecture for the shift-three sequence is\n$$\na(n+5)=3a(n+4)-a(n+2)-a(n)\\qquad(n\\ge1).\n$$\nThe ceiling rule holds for every $n\\ge1$:\n$$\na(n+2)=\\left\\lceil \\frac{(a(n+1)+7/2)^2}{a(n)+7/2}-7/2\\right\\rceil.\n$$\nThe endpoint ratio $a(n+1)/a(n)$ tends to the largest real root $r$ of $t^5-3t^4+t^2+1$, and $B(a(n),a(n+1))$ tends to $\\log r$.",
+  "why_open": "The OEIS entry proposes the shift-three recurrence, the near-ceiling rule, and the endpoint and block-mass limits. The bundled formal problem also contains a separate shift-six recurrence question that has been refuted. The accompanying proof addresses Kimberling’s shift-three sequence with the initial threshold specified in the OEIS examples.",
+  "references": [
+    "https://oeis.org/A225918",
+    "https://lefttosolve.com/p/oeis-a225918",
+    "https://github.com/lefttosolve2/open-math-agents/pull/129492"
+  ],
+  "fields": [
+    "Sequences & Series",
+    "Number Theory"
+  ],
+  "proposer": "JJYYY-JJY",
+  "authors": [
+    "Clark Kimberling",
+    "Max Alekseyev"
+  ],
+  "year": 2013
+}
