@@ -1,0 +1,18 @@
+{
+  "id": "mse5140125-symmetric-contraction",
+  "title": "A symmetric polynomial solution to a two-variable contraction equation",
+  "statement": "Let $P\\in\\mathbb R[X,Y]$ be divisible by $X+Y$. Must there exist a symmetric polynomial $f\\in\\mathbb R[X,Y]$ such that $f(x,y)-f(x,(y-x)/2)=P(x,y)$ for all real $x,y$?",
+  "why_open": "The source conjectures sufficiency of divisibility by the fixed-line equation in the two-variable problem. It has no answer or comment resolving that conjecture.",
+  "references": [
+    "https://math.stackexchange.com/questions/5140125"
+  ],
+  "fields": [
+    "General Algebra",
+    "Real Functions"
+  ],
+  "authors": [
+    "Alan Abraham"
+  ],
+  "year": 2026,
+  "proposer": "JJYYY-JJY"
+}
