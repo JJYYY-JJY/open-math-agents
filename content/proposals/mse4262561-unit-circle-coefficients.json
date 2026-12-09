@@ -1,0 +1,18 @@
+{
+  "id": "mse4262561-unit-circle-coefficients",
+  "title": "A sharp unit-circle lower bound in terms of polynomial coefficients",
+  "statement": "Let \\(P(z)=\\sum_{j=0}^d a_jz^j\\) be a polynomial with complex coefficients. Prove the conjecture\n\\[\n\\frac{2}{d+1}\\sum_{j=0}^{d}|a_j|\\le\\max_{|z|=1}|z-1|\\,|P(z)|.\n\\]\nIn fact, find a witness \\(z^{d+1}=-1\\) for which the right-hand expression is at least \\(2\\sqrt{\\sum_{j=0}^d |a_j|^2/(d+1)}\\).",
+  "why_open": "The source gives equality examples and asks for the bound for arbitrary complex coefficients. The comments establish a bound for the modulus of their sum and leave the larger sum of moduli open. Comparing sample values with the constant-coefficient polynomial and using discrete Parseval proves the conjecture.",
+  "references": [
+    "https://math.stackexchange.com/questions/4262561"
+  ],
+  "fields": [
+    "Complex Analysis",
+    "Harmonic Analysis"
+  ],
+  "proposer": "JJYYY-JJY",
+  "authors": [
+    "user623112"
+  ],
+  "year": 2021
+}
