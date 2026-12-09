@@ -1,0 +1,17 @@
+{
+  "id": "mse4388449-quadrilateral-diagonals",
+  "title": "Sharp longest-diagonal to shortest-side ratios for convex quadrilaterals",
+  "why_open": "The source asks for two sharp infima and gives extremal examples but no general lower bound or posted solution. Related published comparisons give the weaker constant one. The weighted squared-distance argument supplies both sharp lower bounds.",
+  "references": [
+    "https://math.stackexchange.com/questions/4388449"
+  ],
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "proposer": "JJYYY-JJY",
+  "authors": [
+    "Martin Väth"
+  ],
+  "year": 2022,
+  "statement": "Let \\(ABCD\\) be a convex Euclidean quadrilateral, with side and diagonal lengths measured by Euclidean distance. Set \\(s=\\min(AB,BC,CD,DA)\\) and \\(\\delta=\\max(AC,BD)\\).\n\nProve that the infimum of \\(\\delta/s\\) over all such quadrilaterals is \\(\\sqrt 2\\). Prove also that the infimum over the quadrilaterals satisfying \\(\\min(AC,BD)\\le s\\) is \\(\\sqrt 3\\)."
+}
