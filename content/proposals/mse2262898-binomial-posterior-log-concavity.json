@@ -1,0 +1,18 @@
+{
+  "id": "mse2262898-binomial-posterior-log-concavity",
+  "title": "Log-concavity of posterior means with two binomial trials",
+  "statement": "Let $\\theta$ have a probability density on $[0,1]$, with $X\\mid\\theta\\sim\\mathrm{Binomial}(2,\\theta)$. Write $m_s=\\mathbb E[\\theta\\mid X=s]$ for $s=0,1,2$ when those outcomes have positive probability. Must $m_1^2\\ge m_0m_2$?",
+  "why_open": "The source asks for a proof or a counterexample for a continuous prior. It establishes the Beta-prior case and records attempts for the general question. It has no answers or comments.",
+  "references": [
+    "https://math.stackexchange.com/questions/2262898"
+  ],
+  "fields": [
+    "Probability",
+    "Measure & Integration"
+  ],
+  "authors": [
+    "ks11469"
+  ],
+  "year": 2017,
+  "proposer": "JJYYY-JJY"
+}
