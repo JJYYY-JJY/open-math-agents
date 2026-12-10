@@ -1,0 +1,17 @@
+{
+  "id": "mse4284406-triangle-incidence",
+  "title": "Collinearity and concurrence from an interior point of a triangle",
+  "statement": "Let $M$ be an interior point of a nondegenerate triangle $ABC$. Let $D=AM\\cap BC$, $E=BM\\cap CA$, and $F=CM\\cap AB$. The line through $A$ parallel to $BM$ meets $CM$ at $H$. The line through $D$ parallel to $BM$ meets $AC$ at $K$, and $I=DH\\cap AB$.\n\nThe line through $A$ parallel to $CM$ meets $BE$ at $L$. Let $N=DL\\cap AC$, and let the line through $D$ parallel to $CM$ meet $AB$ at $O$. Put $P=HL\\cap AB$, $Q=HL\\cap AC$, $R=EQ\\cap PF$, and $S=FN\\cap IE$. Let $T$ be the midpoint of $BC$.\n\nMust each of $K,I,M$ and $O,M,N$ be collinear, each of $AH,EF,KI$ and $AL,EF,ON$ be concurrent, and $A,R,S,T$ be collinear? Here each intersection is of the lines through the indicated points.",
+  "why_open": "The source proposes three incidence properties observed in a geometric construction. A comment suggests using affine coordinates in the directions of AB and AC.",
+  "references": [
+    "https://math.stackexchange.com/questions/4284406/colinear-and-concurrency-configuration-in-triangle-involving-arbitrary-point"
+  ],
+  "fields": [
+    "Geometry"
+  ],
+  "authors": [
+    "Arsenaler"
+  ],
+  "proposer": "JJYYY-JJY",
+  "year": 2021
+}
