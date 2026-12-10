@@ -1,0 +1,19 @@
+{
+  "id": "zeta-tail-continued-fraction",
+  "title": "Feldman's zeta-tail continued fraction conjecture",
+  "statement": "For a natural number N, let R(N) be the tail sum of 1/j^3 over integers j greater than N and let g(N) = sqrt(R(N)/2). The conjectured eventual simple continued fraction prefix of g(N) consists of the integer part 0 followed by the partial quotients 2N+1, 4N+2, and floor((12N+6)/19).",
+  "why_open": "Feldman states this pattern as Conjecture 4.1. The paper derives it heuristically and separately records the first two partial quotients at the Pell indices as Open Problem 1. Two telescoping rational bounds yield the full prefix for every N at least 2 and the first two partial quotients even at N = 1.",
+  "references": [
+    "https://arxiv.org/html/2607.04077#S4.SS2",
+    "https://arxiv.org/html/2607.04077#S6.SS3",
+    "https://arxiv.org/abs/2607.04077"
+  ],
+  "fields": [
+    "Number Theory"
+  ],
+  "proposer": "JJYYY-JJY",
+  "authors": [
+    "David Victor Feldman"
+  ],
+  "year": 2026
+}
