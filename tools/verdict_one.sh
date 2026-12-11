@@ -166,9 +166,10 @@ head_files() {
   local main
   [[ -r ${GITHUB_WORKSPACE:-}/base/.github/batch-head-routes ]] || return 1
   # Bounded, so a slow GitHub sends the review on to the merge ref instead of holding the slot.
-  timeout 30 git -C base fetch -q --no-tags --depth 2 origin "refs/pull/$PR/head" 2>/dev/null &&
-    [[ $(git -C base rev-parse FETCH_HEAD 2>/dev/null) == "$HEAD_SHA" ]] &&
-    timeout 30 git -C base fetch -q --no-tags --depth 1 origin main 2>/dev/null && main=$(git -C base rev-parse FETCH_HEAD) || return 1
+  timeout 30 git -C base fetch -q --atomic --no-tags --no-write-fetch-head --refmap= --depth 2 origin \
+    "+refs/pull/$PR/head:refs/oma/review/head" "+refs/heads/main:refs/oma/review/main" 2>/dev/null &&
+    [[ $(git -C base rev-parse --verify refs/oma/review/head) == "$HEAD_SHA" ]] &&
+    main=$(git -C base rev-parse --verify refs/oma/review/main) || return 1
   main_graph "$main" || return 1
   python3 -I base/tools/batch_heads.py files base "$HEAD_GRAPH" "$main" "$PR" "$HEAD_SHA" > head-files.json || return 1
   mv head-files.json files.json && echo "$main" > mergebase.txt
@@ -179,7 +180,9 @@ if head_files; then
 elif [[ -n ${GITHUB_WORKSPACE:-} && -r "$GITHUB_WORKSPACE/base/.github/merger-rejected-diff" ]] &&
     PR="$PR" bash base/tools/rejected_diff.sh > files.json; then
   tick filteredrefs
-elif git -C base fetch -q --depth 2 origin "refs/pull/$PR/merge" 2>/dev/null \
+# Bounded like every other read before the filing-order path is published: while this fetch hangs (GitHub read
+# failures, 9 Dec), every later review waits for this one (tools/merger_turn.py).
+elif timeout -k 5 "${MERGE_REF_FETCH_TIMEOUT:-60}" git -C base fetch -q --depth 2 origin "refs/pull/$PR/merge" 2>/dev/null \
    && [ "$(git -C base rev-parse FETCH_HEAD^2 2>/dev/null)" = "$HEAD_SHA" ]; then
   git -C base diff --name-status FETCH_HEAD^1 FETCH_HEAD > names.txt
   python3 -I -c '
@@ -210,6 +213,16 @@ PY
 mapfile -t D < decision.txt
 VERDICT="${D[0]}"; FPATH="${D[1]}"; KIND="${D[2]}"; POL="${D[3]}"; REASON="${D[4]}"; MODE="${D[5]:-new}"
 PID="$(basename "$FPATH" .lean)"
+publish_order_path() {
+  [[ -n ${OMA_ORDER_TICKET:-} && ${OMA_ORDER_MODE:-off} != off ]] || return 0
+  if ! { printf '%s\n' "$1" > "$OMA_ORDER_TICKET.path.tmp" && mv "$OMA_ORDER_TICKET.path.tmp" "$OMA_ORDER_TICKET.path"; }; then
+    [[ "$OMA_ORDER_MODE" = observe ]] || return 1
+    tick orderunavailable
+  fi
+}
+# The trusted head and one-file diff already fixed the only possible write.
+# An older review can still be held or rejected by the checks below.
+if [[ $VERDICT == accepted ]]; then publish_order_path "$FPATH"; fi
 # A flagged statement (content/open_review.json "flagged" on main: mis-stated, vacuous or trivial) is not proved for
 # points: a proof of its id while main has none yet gets no verdict, comment, label, close or merge, exactly like a
 # number in tools/merger_hold.txt. The run is not marked done (order_hold.flag), so it gets its verdict, in its place,
@@ -314,16 +327,7 @@ if [[ $PREFILED == 1 ]]; then
   VERDICT=rejected
   REASON="filed before its ${PREREQ:+prerequisite \`$PREREQ\` }statement/reduction was merged; open a new pull request once it is on main"
 fi
-if [[ -n ${OMA_ORDER_TICKET:-} && ${OMA_ORDER_MODE:-off} != off ]]; then
-  # Publish only the path from the existing trusted one-file and head checks.
-  # A rejected submission cannot write to main; let other writers proceed.
-  ORDER_PATH=none
-  [[ "$VERDICT" = accepted ]] && ORDER_PATH="$FPATH"
-  if ! { printf '%s\n' "$ORDER_PATH" > "$OMA_ORDER_TICKET.path.tmp" && mv "$OMA_ORDER_TICKET.path.tmp" "$OMA_ORDER_TICKET.path"; }; then
-    [[ "$OMA_ORDER_MODE" = observe ]] || exit 1
-    tick orderunavailable
-  fi
-fi
+if [[ $VERDICT != accepted ]]; then publish_order_path none; fi
 # The merger runs this script from work_<slot>. Its shared base is refreshed from main;
 # changing the rollout limit there takes effect without restarting the dispatcher.
 trusted_lint() {
@@ -361,6 +365,10 @@ writer_admission_mode() {
   [[ -n ${OMA_ORDER_TICKET:-} && -n ${OMA_ORDER_ROW:-} && -n ${GITHUB_WORKSPACE:-} &&
      ${OMA_ORDER_MODE:-off} == use && $slot =~ ^[1-9][0-9]*$ && -r $control ]] || return 1
   read -r mode slots expiry width extra < "$control" || return 1
+  if [[ $mode == use && $expiry =~ ^pr-[1-9][0-9]*$ ]]; then
+    local cache="$GITHUB_WORKSPACE/writer-$expiry.until"
+    [[ -r $cache ]] && read -r expiry < "$cache" || return 1
+  fi
   now=${EPOCHSECONDS:-$(date -u +%s)}
   [[ $slots =~ ^[1-9][0-9]?$ && $expiry =~ ^[1-9][0-9]{9}$ && -z $extra ]] &&
     (( slot <= slots && now < expiry )) || return 1
@@ -379,11 +387,19 @@ if [ "$VERDICT" = "accepted" ]; then
   WRITER_ADMISSION=$(writer_admission_mode) || WRITER_ADMISSION=""
   # main moves every few seconds (merges): lint against its latest statements, reductions and catalogue, so a proof of a
   # problem whose statement was merged minutes ago is not refused for a missing statement
-  lint_base_ready=0
-  git -C base fetch -q --depth 1 origin main 2>/dev/null &&
-    git -C base checkout -q FETCH_HEAD -- statements reductions data 2>/dev/null && lint_base_ready=1
-  if git -C base checkout -q FETCH_HEAD -- content/proposals 2>/dev/null && [[ -n $WRITER_ADMISSION ]] && (( lint_base_ready )); then
-    git -C base rev-parse --verify 'FETCH_HEAD^{commit}' > writer-lint-base || :
+  lint_base_ready=0; lint_main=""
+  if (( GITREF )) && read -r reviewed_main < mergebase.txt && [[ $reviewed_main =~ ^[0-9a-f]{40}$ ]] &&
+      [[ $(python3 -I base/tools/verify_writer_head.py --group refs/heads/main 2>/dev/null) == "$reviewed_main"$'\t'refs/heads/main ]]; then
+    lint_main=$reviewed_main
+    tick lintreuse
+  elif git -C base fetch -q --depth 1 origin main 2>/dev/null; then
+    lint_main=$(git -C base rev-parse --verify 'FETCH_HEAD^{commit}') || lint_main=""
+  fi
+  if [[ -n $lint_main ]]; then
+    git -C base checkout -q "$lint_main" -- statements reductions data 2>/dev/null && lint_base_ready=1
+    if git -C base checkout -q "$lint_main" -- content/proposals 2>/dev/null && [[ -n $WRITER_ADMISSION ]] && (( lint_base_ready )); then
+      printf '%s\n' "$lint_main" > writer-lint-base
+    fi
   fi
   mkdir -p "base/$(dirname "$FPATH")"
   if [ "$MODE" = replace ]; then
@@ -446,7 +462,28 @@ case "$VERDICT" in
         touch order_hold.flag; echo "$SITE_HOLD"; exit 0
       fi
     fi
-    if [[ -n ${OMA_ORDER_TICKET:-} && ${OMA_ORDER_MODE:-off} != off ]]; then
+    # A review that leaves without a decision after its path is known keeps its file turn (tools/merger_turn.py
+    # writer), so no younger review of the same path passes it before its retry settles (finish_ordered_review).
+    save_writer_turn() {
+      [[ -n ${OMA_WRITER_TURN:-} && $PR =~ ^[1-9][0-9]{0,8}$ && -n $FPATH ]] || return 0
+      mkdir -p -- "${OMA_WRITER_TURN%/*}" && printf '%s\t%s\n' "$PR" "$FPATH" > "$OMA_WRITER_TURN.tmp" &&
+        mv -- "$OMA_WRITER_TURN.tmp" "$OMA_WRITER_TURN" || true
+    }
+    # Already on main (9 Dec): a new file that the main read for lint already lists can only end as "already on
+    # main" (or as this pull request's own earlier landing, found below). Decide it now instead of after the file-order
+    # wait and a group turn: such reviews took ~12% of slot time. Only an exact listing in that main's tree counts
+    # (no lazy fetch); any doubt, a durable-writer offer or MERGER_EARLY_ON_MAIN=0 takes the usual path.
+    EARLY_ON_MAIN=0
+    if [[ ${MODE:-} == new && -n ${lint_main:-} && -z ${WRITER_ADMISSION:-} && ${MERGER_EARLY_ON_MAIN:-1} == 1 ]] &&
+       ! [[ ${OMA_DEDICATED_WRITER_STORE:-} == 1 && -n ${GITHUB_WORKSPACE:-} &&
+            ( -e $GITHUB_WORKSPACE/writer-has-claims || -e $GITHUB_WORKSPACE/writer-block-main ) ]] &&
+       [[ $(GIT_NO_LAZY_FETCH=1 git -C base ls-tree --name-only "$lint_main" -- "$FPATH" 2>/dev/null) == "$FPATH" ]]; then
+      EARLY_ON_MAIN=1; tick earlyonmain
+      if [[ -n ${OMA_ORDER_TICKET:-} ]]; then
+        { printf 'none\n' > "$OMA_ORDER_TICKET.path.tmp" && mv -- "$OMA_ORDER_TICKET.path.tmp" "$OMA_ORDER_TICKET.path"; } || true
+      fi
+    fi
+    if (( ! ${EARLY_ON_MAIN:-0} )) && [[ -n ${OMA_ORDER_TICKET:-} && ${OMA_ORDER_MODE:-off} != off ]]; then
       tick orderstart
       if ORDER_RESULT=$(python3 -I base/tools/merger_turn.py "$OMA_ORDER_MODE" "$OMA_ORDER_TICKET" "$FPATH"); then
         tick "order$ORDER_RESULT"
@@ -457,14 +494,19 @@ case "$VERDICT" in
           fi
         fi
       elif [[ "$OMA_ORDER_MODE" = observe ]]; then tick orderunavailable
-      else exit 1
+      else
+        # Gave up the turn (MERGER_ORDER_WAIT): its live lease goes, so keep its file turn until this row's retry
+        # settles (tools/merger_order.sh finish_ordered_review), or a younger review of the same path could merge first.
+        save_writer_turn
+        tick orderstop; exit 1
       fi
     fi
     # A timed-out older writer may have released its live lease. Its saved
     # turn remains until the original trusted review makes a decision.
-    if [[ -n ${OMA_WRITER_TURN:-} && -d ${OMA_WRITER_TURN%/*} ]] &&
+    if (( ! ${EARLY_ON_MAIN:-0} )) && [[ -n ${OMA_WRITER_TURN:-} && -d ${OMA_WRITER_TURN%/*} ]] &&
        ! python3 -I base/tools/merger_turn.py writer "${OMA_WRITER_TURN%/*}" "$PR" "$FPATH"; then
       echo "waiting for an older checked writer on $FPATH"
+      save_writer_turn   # keep this review's place too, or a younger one could pass it while it waits for a retry
       exit 1
     fi
     if [[ ${OMA_DEDICATED_WRITER_STORE:-} == 1 &&
@@ -526,6 +568,7 @@ case "$VERDICT" in
     fi
     {
       MERGED=0; GMRC=1; OUT=""
+      (( ! ${EARLY_ON_MAIN:-0} )) || GMRC=2
       gitmerge() {
         local ready=no
         jq -e '.draft == false' pr.json >/dev/null && ready=yes
@@ -539,7 +582,10 @@ case "$VERDICT" in
       # The merged pull request is then the verdict: no comment. Exit 2 there: a rule says no (handled below); any
       # other failure falls back to the merge API.
       if [ -f base/tools/merge_by_git ] && [ -f base/tools/git_merge.sh ]; then
-        tick premerge; if GM="$(gitmerge)"; then MERGED=1; MERGE_SHA="$GM"; echo "merged by git: $GM"; else GMRC=$?; echo "git merge ($GMRC): $(tail -c 300 git_merge.log)"; fi
+        tick premerge
+        if (( ${EARLY_ON_MAIN:-0} )); then
+          GMRC=2; echo "already on main ($FPATH listed at $lint_main)" > git_merge.log; echo "git merge (2): already on main, seen before the file-order wait"
+        elif GM="$(gitmerge)"; then MERGED=1; MERGE_SHA="$GM"; echo "merged by git: $GM"; else GMRC=$?; echo "git merge ($GMRC): $(tail -c 300 git_merge.log)"; fi
       fi
       if [ "$GMRC" = 3 ]; then exit 1; fi  # The original review row stays available after a deferred grouped push.
       if [ "$MERGED" = 0 ] && [ "$GMRC" != 2 ]; then
