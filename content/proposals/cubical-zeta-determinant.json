@@ -1,0 +1,20 @@
+{
+  "id": "cubical-zeta-determinant",
+  "title": "The leading zeta determinant coefficient of cubical thickenings",
+  "statement": "Let $F$ be a nonempty finite subset of $\\ell_1^N$ with injective coordinate projections. Let $Z_r$ be the matrix with entries $e^{-\\lVert x-y\\rVert_1}$ on the vertices of the union of cubes $\\prod_j[p_j-r,p_j+r]$ centered at $p\\in F$. Put $k=N2^{N-1}|F|$. Must $\\det Z_r=4^k r^k+O(r^{k+1})$ as $r\\downarrow0$?",
+  "why_open": "Kališnik and Lešnik state this determinant asymptotic as Conjecture 6.3 of arXiv:2603.04271v2 after observing it in numerical experiments with the Vertex System.",
+  "references": [
+    "https://arxiv.org/html/2603.04271v2#S6",
+    "https://arxiv.org/abs/2603.04271v2"
+  ],
+  "fields": [
+    "Geometry",
+    "Linear Algebra"
+  ],
+  "authors": [
+    "Sara Kališnik",
+    "Davorin Lešnik"
+  ],
+  "year": 2026,
+  "proposer": "JJYYY-JJY"
+}
