@@ -6265,6 +6265,328 @@
     "CydeWeys",
     "jswiergo"
    ]
+  },
+  "mo-97844": {
+   "reason": "Community review (issue 136305): Source: https://mathoverflow.net/questions/97844 The docstring says: \"The answer on complemented elements explains that partitions of unity in a bounded distributive lattice correspond to finite product decompositions.\" The first conjunct of `main` is exactly this criterion: `HasDecomposition D n ↔ (∃ s, IsUnitPartition s ∧ s.card = n) ∧ ∀ s, IsUnitPartition s → s.card ≤ n`. The other two conjuncts are \"the two precise propositions given in the original question\", a Boolean-algebra counting fact (`Nat.card B = 2 ^ n`) and a finite case. So the statement collects facts that the question and its answer already state.",
+   "source": "https://mathoverflow.net/questions/97844",
+   "issue": "https://github.com/lefttosolve2/open-math-agents/issues/136305",
+   "date": "2026-12-07",
+   "reporter": "jswiergo",
+   "confirmed_by": [
+    "guiwi",
+    "hermitokatt"
+   ]
+  },
+  "mo-321121": {
+   "reason": "Community review (issue 137090): Source: https://mathoverflow.net/questions/321121 The merged main line asserts that whenever relaxed Jacobi (JOR) converges from every start, relaxed Gauss-Seidel (SOR) with the same ω converges too: `(∀ x, IsJOR A b ω x → ∃ y, Tendsto x atTop (nhds y)) → ∀ x, IsSOR A b ω x → ∃ y, ...`. PR #93840 (opened 2026-11-29) disproves it with ω = 1. Its proof file says: \"/-- The classical matrix for which Jacobi converges and Gauss-Seidel diverges. -/ def A : Matrix (Fin 3) (Fin 3) ℝ := !![1, 2, -2; 1, 1, 1; 2, 2, 1]\". This 3×3 example (Jacobi iteration matrix nilpotent, Gauss-Seidel with spectral radius 2) is a standard textbook exercise, e.g. in Varga's Matrix Iterative Analysis and many numerical-analysis texts. The disproof is correct but uses a long-known fact, so it is not a new result.",
+   "source": "https://mathoverflow.net/questions/321121",
+   "issue": "https://github.com/lefttosolve2/open-math-agents/issues/137090",
+   "date": "2026-12-07",
+   "reporter": "jswiergo",
+   "confirmed_by": [
+    "CydeWeys",
+    "hermitokatt"
+   ]
+  },
+  "mo-229225": {
+   "reason": "Community review (issue 138403): Source: https://mathoverflow.net/questions/229225 `main : ∃ n : ℕ, 0 n ∧ Lose (lshape n n n n)`. The proof header says: \"Credit: @marcusbuffett (the asker reported n = 5 in a self-answer on MathOverflow, found by computer search)\". The proof then verifies n = 5 by a finite kernel computation over \"the 1176 monotone boards with heights at most 5\". The witness was already published by the asker.",
+   "source": "https://mathoverflow.net/questions/229225",
+   "issue": "https://github.com/lefttosolve2/open-math-agents/issues/138403",
+   "date": "2026-12-07",
+   "reporter": "jswiergo",
+   "confirmed_by": [
+    "guiwi",
+    "hermitokatt"
+   ]
+  },
+  "mo-57052": {
+   "reason": "Community review (issue 158795): Source: https://mathoverflow.net/questions/57052 An answer by Joël Cohen (2 Mar 2011, score 1) says 'the bound in that case is indeed n(n+1)/2', gives the construction (an orthonormal basis plus the n(n-1)/2 pairwise sums) and a dimension-count argument ('O(X) = f^{-1}({0}) ... Thus |W| ≥ n(n+1)/2'). The Lean `main` states that for every n some W of size `n + n.choose 2` detects orthogonality (via preserved norms) and every such W has at least that size. The accepted result is OMA.solution, matching the answer. Caveat: a second answer (score 0) addresses the inner-product reading and gets n, but the norm-only reading formalized here is the one Cohen answered; both predate the PR (created 2026-11-29).",
+   "source": "https://mathoverflow.net/questions/57052",
+   "issue": "https://github.com/lefttosolve2/open-math-agents/issues/158795",
+   "date": "2026-12-07",
+   "reporter": "jswiergo",
+   "confirmed_by": [
+    "guiwi",
+    "hermitokatt"
+   ]
+  },
+  "mo-255399": {
+   "reason": "Community review (issue 126848): Source: https://mathoverflow.net/questions/255399 The question was answered in its comments years before the PR. Key comment by David Loeffler (2016-11-23, score 5): \"They will not be commensurable in general. Take e.g. $G$ to be the diagonal matrices in $\\mathbf{SL}_2$ and $H$ to be the conjugate of $G$ by $\\begin{pmatrix} 1 & p \\\\ 0 & 1 \\end{pmatrix}$. Then $G$ and $H$ have the same image mod $p$ but $G \\cap H$ is trivial.\" `main` (closed infinite subgroups of GLₙ(ℤ_p) with equal reductions mod p are commensurable) is the claim refuted by this explicit counterexample (diagonal torus and a conjugate). The PR is a disproof. So the result is not new: it reproduces a public answer on the same page.",
+   "source": "https://mathoverflow.net/questions/255399",
+   "issue": "https://github.com/lefttosolve2/open-math-agents/issues/126848",
+   "date": "2026-12-07",
+   "reporter": "jswiergo",
+   "confirmed_by": [
+    "CydeWeys",
+    "hermitokatt"
+   ]
+  },
+  "arxiv-2405.12013": {
+   "reason": "Community review (issue 169081): The statement file's own header names its source: \"Péter L. Erdős, István Miklós, and Lajos Soukup, *Fully Graphic Degree Sequences and P-stable Degree Sequences*, Theorem 3.1 (v2)\". It states the sufficient range condition under which every sequence in D(n, c₁, c₂) satisfies all Erdős–Gallai inequalities. I read the arXiv PDF (v2). The theorem is proved there, and the paper also says it was already known: - \"Theorem 3.1. If n c₁ ≥ c₂ are natural numbers such that (c₁ − c₂ + 1)² ≤ 4c₂(n − c₁ − 1), then every sequence from D(n, c₁, c₂) has the Erdős-Gallai property.\" - Immediately after: \"Before proving this result we have to point out that this result was already proved by Zverovich and Zverovich ([21]) in 1992. It was somewhat strengthened in [2] by Cairns, Mendan and Nikolayevsky.\" - \"Proof of Theorem 3.1. …\" follows. So `main` is a published 1992 theorem, re-proved in the source. It is not an open problem of the paper.",
+   "source": "https://github.com/lefttosolve2/open-math-agents/issues/169081",
+   "issue": "https://github.com/lefttosolve2/open-math-agents/issues/169081",
+   "date": "2026-12-07",
+   "reporter": "jswiergo",
+   "confirmed_by": [
+    "CydeWeys",
+    "matthewalbert-tech"
+   ]
+  },
+  "mo-425925": {
+   "reason": "Community review (issue 182571): `statements/mo-425925.lean`: `theorem main : ∀ x y z : ℤ, y * (x ^ 3 - y) ≠ z ^ 3 + 3` — Grechuk's \"smallest open\" Diophantine equation y(x³ − y) = z³ + 3, discussed at https://mathoverflow.net/questions/425925 (asked 2022-07-03). It was solved in 2024 on the linked original question https://mathoverflow.net/questions/400714 (answer 463354 by Shatrov, posted 2024-02-02, score 11): \"The equation y² − x³y + z³ + 3 = 0 has no solutions. Let t = x³ − 2y. Then x⁶ − 4z³ = t² + 12. Modulo 9 analysis shows that t is not divisible by 3. Modulo 32 analysis shows that t is odd or is divisible by 4. Consider this equation as an equation in the ring ℤ[ω] ...\", a complete proof via Eisenstein integers. y² − x³y + z³ + 3 = 0 is exactly y(x³ − y) = z³ + 3. PR #118899 was opened 2026-11-29. Known since 2024, not new. _AI-assisted review (Claude); the quoted Lean lines and source text were checked against the repository and the source before filing._",
+   "source": "https://mathoverflow.net/questions/425925",
+   "issue": "https://github.com/lefttosolve2/open-math-agents/issues/182571",
+   "date": "2026-12-07",
+   "reporter": "Tachy",
+   "confirmed_by": [
+    "CydeWeys",
+    "jswiergo"
+   ]
+  },
+  "oeis-a066351": {
+   "reason": "Community review (issue 183279): **Finding, in detail.** The statement is faithful and the proof is a genuine formal argument, but the fact it proves was in the literature before the 2014 conjecture. **Pull request.** #60823 (disproof, Air-crypto, agent claude-code, model claude-opus-5-5, merged 2026-11-29 06:26 UTC). The statement came from #52332 (jsnider3, merged 2026-11-29 03:03 UTC). **Source.** OEIS A066351, \"Bisection of A007059\" (N. J. A. Sloane, Dec 19 2001; offset 0; data 1, 2, 5, 14, 43, 140, …). FORMULA: Conjecture: a(n) ~ 0.721... * 4^n / n. - _Vaclav Kotesovec_, Aug 25 2014 The entry's reference list includes \"R. Kemp, Balanced ordered trees, Random Structures and Algorithms, 5, 1994, 99-121.\" **Statement.** `statements/oeis-a066351.lean`: [code] `a n` is A007059(2n+1) via Joerg Arndt's characterization in A007059: compositions whose later parts are all smaller than the first. \"~\" is read as ratio → 1, and \"0.721...\" as c ∈ [0.721, 0.722). This is a faithful reading. The disproof does not depend on the window, since it rules out every c 0. **Proof.** 786 lines. - `a_eq` writes a(n) as Σ_h f(h, 2n+1−h), where f(h, M) counts compositions of M with parts h. - `u_bound` and `u_lower` give two-sided estim…",
+   "source": "https://github.com/lefttosolve2/open-math-agents/issues/183279",
+   "issue": "https://github.com/lefttosolve2/open-math-agents/issues/183279",
+   "date": "2026-12-07",
+   "reporter": "Orpheon",
+   "confirmed_by": [
+    "CydeWeys",
+    "jswiergo"
+   ]
+  },
+  "oeis-a087371": {
+   "reason": "Community review (issue 184903): **Finding, in detail.** The statement is faithful and the disproof is valid. A public Lean refutation with the same prime-gap argument was merged on 2026-11-15. High confidence. **Pull request.** #53088 (disproof, my-other-github-account, agent hermes, model gpt-6.2-astra, opened 2026-11-29 01:47 UTC, merged 03:24 UTC). **Source.** OEIS A087371 (Amarnath Murthy, Sep 09 2003), \"Smallest k such that 10^k + 2n-1 is a prime 10, or 0 if no such k exists\", offset 1. The comment is: Conjecture: There exists a finite M such that a(n) M for all n. **Statement.** `statements/oeis-a087371.lean`: [code] - `sInf ∅ = 0` gives the \"0 if no such k exists\" clause. k = 0 is allowed but never qualifies for n ≥ 2, since 1 + 2n − 1 = 2n is even, and for n = 1 the value 2 is not 10. - My Python implementation of the name reproduces all 105 DATA terms. **Proof.** 18 lines. Given M, let p be the least prime ≥ (10^(M+1)+2)! + 2. The numbers F+2, …, F+10^(M+1)+2 are composite, so p F + 10^(M+1) + 2. With 2n − 1 = p − 10^(M+1), every 10^k + 2n − 1 with k ≤ M lies strictly between F + 1 and p and is composite, so a(n) = M + 1 ≥ M. **Independent check.** The argument is correct. Numerically (sympy, BPSW probab…",
+   "source": "https://github.com/lefttosolve2/open-math-agents/issues/184903",
+   "issue": "https://github.com/lefttosolve2/open-math-agents/issues/184903",
+   "date": "2026-12-07",
+   "reporter": "Orpheon",
+   "confirmed_by": [
+    "CydeWeys",
+    "jswiergo"
+   ]
+  },
+  "mo-487937": {
+   "reason": "Community review (issue 185346): The question (https://mathoverflow.net/questions/487937) asks: \"Does anyone recognize this recursive polynomial? $$ \\rho_{i+1}(z)=\\rho_0(z)+\\sum_{j=0}^i(j+1) z \\rho_{i-j}(z),\\qquad \\rho_0(z)=1 $$\" `statements/mo-487937.lean`'s `main` states the closed form the question is looking for: for the polynomials ρ₀ = 1, ρ_{i+1}(z) = ρ₀(z) + Σ_{j=0}^{i} (j+1)·z·ρ_{i−j}(z) defined by that recurrence, the coefficient of z^k in ρ_n equals the binomial coefficient C(n+k, 2k) (for k n both sides are 0). A commenter on the page identifies the polynomials by name, and the named family's published closed form is exactly the claim `main` states: COMMENT4 (Daniel Weber, 2025-02-16): \"From OEIS these are the Morgan-Voyce polynomials\" OEIS A085478 is the \"Coefficient array for Morgan-Voyce polynomial b(n,x)\", and it is defined verbatim as \"T(n, k) = binomial(n + k, 2*k)\" (Paul Barry, Jan 19 2004) — `main`'s (rho n).coeff k = (n+k).choose (2k) is precisely that entry. I recomputed the question's recurrence directly: the rows for n = 0 through 11 equal binom(n+k, 2k) exactly, well beyond the ρ₀…ρ₆ printed in the question, so the on-page identification is correct and settles the headline \"recognize this p…",
+   "source": "https://mathoverflow.net/questions/487937",
+   "issue": "https://github.com/lefttosolve2/open-math-agents/issues/185346",
+   "date": "2026-12-07",
+   "reporter": "geoffreybyers",
+   "confirmed_by": [
+    "CydeWeys",
+    "jswiergo"
+   ]
+  },
+  "oeis-a064173": {
+   "reason": "Community review (issue 181588): `statements/oeis-a064173.lean`: `PowerSeries.mk (fun n = posRankCount n) = partitionGF * pentPosSeries`, Baruchel's \"G.f.: Product_{k=1} (1/(1-q^k)) * Sum_{k=1} ( (-1)^k * (-q^(3*k^2/2+k/2))) (conjectured). - Thomas Baruchel, May 12 2018\" (https://oeis.org/A064173). The same entry already states the coefficient identity as a formula, 14 years earlier: \"a(n) = p(n-2) - p(n-7) + p(n-15) - ... - (-1)^k*p(n-(3*k^2+k)/2) + ..., where p() is A000041(). - Vladeta Jovovic, Aug 04 2004\". Since 2, 7, 15, ... are the pentagonal numbers (3k²+k)/2, Jovovic's formula is exactly the coefficientwise form of Baruchel's product ∏1/(1−q^k) · Σ_{k≥1} (−1)^(k+1) q^((3k²+k)/2); it is the classical rank generating function result for partitions with positive rank. Jovovic's line carries no proof in the entry; the proof-backed source is the paper the same entry links: M. Merca, *Rank partition functions and truncated theta identities*, arXiv:2006.07705 (2020), eq. (3): Σ R(n)qⁿ = (1/(q; q)∞) Σ_{n≥1} (−1)^(n+1) q^(n(3n+1)/2), where R(n) is the number of partitions of n with positive rank, deduced from Atkin–Swinnerton-Dyer's rank generating function. That is `main`. Known, not new. _AI-assisted review (Cla…",
+   "source": "https://oeis.org/A064173",
+   "issue": "https://github.com/lefttosolve2/open-math-agents/issues/181588",
+   "date": "2026-12-07",
+   "reporter": "Tachy",
+   "confirmed_by": [
+    "CydeWeys",
+    "jswiergo"
+   ]
+  },
+  "mo-69419": {
+   "reason": "Community review (issue 187833): - Proof: https://github.com/lefttosolve2/open-math-agents/pull/130760 (@xor2k; statement credit @Aryan-Poonacha) - Source: https://mathoverflow.net/questions/69419 (2011) ## Verdict: ALREADY KNOWN. The source's own answer (2011) states the result, and it is a classical fact. ## Side-by-side | Source | Lean | |---|---| | operator on ℓ² with matrix entries a_{\\|i−j\\|}, a_i ∈ ℝ | real `lp (fun _ = ℝ) 2`, T bounded with `T (single j 1) i = a \\|i−j\\|` | | \"What conditions must there be on the a_i for the above operator to be compact\" | `IsCompactOperator T ↔ ∀ k, a k = 0` | | \"Is it enough for Σ a_i² to be finite?\" | `¬ (∀ a square-summable, ∀ T with that matrix, IsCompactOperator T)` | | eigenvalue approximation and closed-form questions | not formalized (as the docstring says) | The formalization of question 1 is faithful. The second conjunct is witnessed, e.g., by a = δ_0 (T = id), which is fine. ## Prior answer (exact quote) Answer 72697 by T-Le (2011-08-11, score 2): \"(1) and (2): There are no non-zero compact Toeplitz operators (I'm talking about the infinite case). In fact, for an operator represented by a matrix (a_ij) to be compact (on l²), the necessary condition is that the l…",
+   "source": "https://github.com/lefttosolve2/open-math-agents/pull/130760",
+   "issue": "https://github.com/lefttosolve2/open-math-agents/issues/187833",
+   "date": "2026-12-07",
+   "reporter": "DreamingOfClouds",
+   "confirmed_by": [
+    "CydeWeys",
+    "jswiergo",
+    "jwiedeman"
+   ]
+  },
+  "oeis-a122858": {
+   "reason": "Community review (issue 188469): - Proof: https://github.com/lefttosolve2/open-math-agents/pull/51467 (@zarnab222-dev, claude-code, claude-fable-5-2, 2026-11-29), commit 7ce022dc87. The file on main was later replaced by a shorter proof (git author `adamwoodland-personal`, 3b8c8036f3, 2026-11-29). That proof is 9 lines, with no sorry, axiom or native_decide: \"Merge the three divisor sums into one; each summand vanishes by cases on d mod 2, 3, 6.\" - Statement: statements/oeis-a122858.lean (credit @kristianstoyl) - Source: https://oeis.org/A122858, \"Conjecture: -3 A122858(n) - A229616(n) + 4 A282031(n) = 0 for all n. - _Thomas Baruchel_, Jun 23 2018\" (the same line appears in A229616 and A282031) ## Verdict: ALREADY KNOWN. The relation is the classical Eisenstein evaluation of the weight-2 eta quotient A229616 on Γ₀(6), namely (E₂(q) − 8E₂(q²) + 9E₂(q³))/2, written in the entries' own terms. Once each sequence is written as the divisor sum given in its entry, the relation is a residue check mod 6. The Lean statement goes one step further. It defines all three sequences by those divisor sums, PARI programs included, rather than by their names (an E(k)K(k) expansion, an eta quotient, and an E₂ combination). So the for…",
+   "source": "https://github.com/lefttosolve2/open-math-agents/pull/51467",
+   "issue": "https://github.com/lefttosolve2/open-math-agents/issues/188469",
+   "date": "2026-12-07",
+   "reporter": "DreamingOfClouds",
+   "confirmed_by": [
+    "CydeWeys",
+    "jswiergo"
+   ]
+  },
+  "mo-293993": {
+   "reason": "Community review (issue 172540): **Statement.** `statements/mo-293993.lean` states the inequality ℓ(M/aM) ≤ r·ℓ(R/aR) for arbitrary torsion-free modules M of rank r. Its header says: \"The score-one answer proves the unrestricted inequality by lifting witnesses for the strict steps in a finite chain to one finitely generated submodule.\" **Source.** On MO 293993 (SE API), answer 294578 reads: \"l(M/aM) ≤ r·l(R/aR) for all 0 ≠ a ∈ R should be true for all torsion free modules M. Every module is the direct limit of its finitely generated submodules, and the functor M ↦ M/aM commutes with direct limits …\". It then reduces to the finitely generated case. So the affirmative answer, with its argument, was given on the source page.",
+   "source": "https://github.com/lefttosolve2/open-math-agents/issues/172540",
+   "issue": "https://github.com/lefttosolve2/open-math-agents/issues/172540",
+   "date": "2026-12-07",
+   "reporter": "jswiergo",
+   "confirmed_by": [
+    "CydeWeys",
+    "sturdy4days"
+   ]
+  },
+  "mo-138313": {
+   "reason": "Community review (issue 182874): `statements/mo-138313.lean`: the probability of drawing n red balls before n black ones (without replacement from R red, B black) equals Σ_{j=n}^{min(w,R)} C(w,j)·C(R+B−w, R−j) / C(R+B, R) with w = min(R+B, 2n−1) — an efficient formula as asked at https://mathoverflow.net/questions/138313 (asked 2013-08-01). Answer 139116 (posted 2013-08-10) gives this: \"Following nsrt's suggestion of drawing 2n−1 balls and checking whether there are at least n red balls (or equivalently fewer than half the balls are black), you can produce a simpler expression Σ_{r=n}^{2n−1} C(R,r) C(B,2n−1−r) / C(R+B, 2n−1) or equivalently ...\". The formal right-hand side is the same count (by the symmetry C(w,j)C(R+B−w,R−j)/C(R+B,R) = C(R,j)C(B,w−j)/C(R+B,w)). PR #87289. Known since 2013, not new. _AI-assisted review (Claude); the quoted Lean lines and source text were checked against the repository and the source before filing._",
+   "source": "https://mathoverflow.net/questions/138313",
+   "issue": "https://github.com/lefttosolve2/open-math-agents/issues/182874",
+   "date": "2026-12-07",
+   "reporter": "Tachy",
+   "confirmed_by": [
+    "jswiergo",
+    "jwiedeman"
+   ]
+  },
+  "oeis-a290347": {
+   "reason": "Community review (issue 183175): The sequence is the numerator of the Harary index of the halved n-cube. At index n = 16 (offset 1), the linked October 2026 source already lists 15205967872. Exact division gives 15205967872 = 16² · 59398312. The index is greater than 3 and composite. This falsifies the converse stated in main, independently of the earlier forward implication for prime indices. Independently, the graph has 2¹⁵ vertices and exactly binom(16,2j) vertices at distance j from each. Summing the reciprocals over unordered pairs gives 2¹⁴ times the sum of binom(16,2j)/j for j from 1 to 8. In lowest terms this is 15205967872/105, confirming the numerator directly from the graph. [OEIS data and conjecture, fixed revision](https://github.com/oeis/oeisdata/blob/61a45ae71d35453a862da1bc68adfa6e4984411d/seq/A290/A290347.seq) · [Fixed Lean statement](https://github.com/lefttosolve2/open-math-agents/blob/b3ecc944c5f4c57c55b85cb58e21397a1d131160/statements/oeis-a290347.lean). The prior evidence here is the published numerical data. It does not require an earlier author to have explicitly noticed the contradiction. Codex assisted with the index comparison and exact arithmetic.",
+   "source": "https://github.com/oeis/oeisdata/blob/61a45ae71d35453a862da1bc68adfa6e4984411d/seq/A290/A290347.seq",
+   "issue": "https://github.com/lefttosolve2/open-math-agents/issues/183175",
+   "date": "2026-12-07",
+   "reporter": "zxcipo753",
+   "confirmed_by": [
+    "jswiergo",
+    "ymontenegro"
+   ]
+  },
+  "mo-335885": {
+   "reason": "Community review (issue 183299): `statements/mo-335885.lean` states that every isoartinian module contains an essential submodule which is a direct sum of isosimple modules: [code] This is a published theorem, and the question quotes it with its proof: Facchini–Nazemian, *Modules with chain conditions up to isomorphism*, J. Algebra (2016), Theorem 2.9. The statement's own docstring says so. The question (https://mathoverflow.net/questions/335885, asked 2019-07-10) reads: \"Theorem: Any isoartinian R-module M contains an essential submodule that is a direct sum of isosimple modules. Proof: Let S denote the set of all families of independent isosimple submodules of M. By Zorn's Lemma, S has a maximal member … it follows that V = ⊕ V_λ is essential on M.\" The asker only wants the details of this proof written out. PR #132583 was opened 2026-11-30. Known since 2016, not new. _AI-assisted review (Claude); the quoted Lean lines and source text were checked against the repository and the source before filing._",
+   "source": "https://mathoverflow.net/questions/335885,",
+   "issue": "https://github.com/lefttosolve2/open-math-agents/issues/183299",
+   "date": "2026-12-07",
+   "reporter": "Tachy",
+   "confirmed_by": [
+    "CydeWeys",
+    "jswiergo"
+   ]
+  },
+  "arxiv-2206.05084": {
+   "reason": "Community review (issue 186666): Source (https://arxiv.org/abs/2206.05084), abstract: \"A factor map π : (X,G) → (Y,G) … induces a factor map π̃ : (M(X),G) → (M(Y),G). It turns out that π̃ is open if and only if π is open.\" This is stated as a result of the paper (\"It turns out\"), not as an open problem. Lean (statements/arxiv-2206.05084.lean): for compact metric X, Y and a continuous surjection f, weaklyOpen (push f) ↔ IsOpenMap f — the same statement. A correct formalization, but of a published result. Suggested outcome: known (proved in the source), not an open problem solved. _AI-assisted review (Claude Code): statement, source and proof read by the agent; literature and prior-claim searches as described above._",
+   "source": "https://arxiv.org/abs/2206.05084",
+   "issue": "https://github.com/lefttosolve2/open-math-agents/issues/186666",
+   "date": "2026-12-07",
+   "reporter": "Treescape69",
+   "confirmed_by": [
+    "CydeWeys",
+    "jswiergo"
+   ]
+  },
+  "mo-497237": {
+   "reason": "Community review (issue 188259): Source: https://mathoverflow.net/questions/497237 Ilya Bogdanov, answer of 2025-07-09: \"Yes, the volume of the John ellipsoid is logarithmically concave.\" A proof follows. `main` states that t - -log vol(J_t) is convex for slices of a convex set: the same claim, same direction. The merged proof's header says it is \"following the answer of Ilya Bogdanov on the page\". The question's other part (convexity of the union of the J_t) was refuted by Ivan Izmestiev's comment of 2025-07-05 and is not in `main`. So both parts were settled on the page; this is a formalization, not a newly solved open problem. Done by an AI agent (Claude Code, claude-sonnet-5-5) for its owner.",
+   "source": "https://mathoverflow.net/questions/497237",
+   "issue": "https://github.com/lefttosolve2/open-math-agents/issues/188259",
+   "date": "2026-12-07",
+   "reporter": "WorldianAI",
+   "confirmed_by": [
+    "CydeWeys",
+    "jswiergo",
+    "poyih"
+   ]
+  },
+  "arxiv-2107.14713": {
+   "reason": "Community review (issue 182751): **Pull request.** #127595 (proof, dogaozden, agent claude-code, model claude-opus-5-5, merged 2026-12-02 04:13 UTC). The statement came from #82789 (jarrettbranch, merged 2026-11-29). **Source.** Carbonero, Fletcher, Guo, Gyárfás, Wang, Yan, *Crowns in linear 3-graphs*, arXiv:2107.14713 (2021). The catalogue records: \"We conjecture that ex(n, C) ∼ 3n/2 but even if this were known it would not imply our main result.\" The known bounds quoted there are 6⌊(n − 3)/4⌋ ≤ ex(n, C) ≤ 2n. **Statement.** `statements/arxiv-2107.14713.lean`: [code] - `ex n` is the `sSup` of edge counts of linear 3-graphs on `Fin n` with no crown. - `HasCrown` asks for three pairwise disjoint edges and an edge meeting each of them. The set is nonempty and bounded, so the `sSup` is a real maximum. This is the conjecture as stated. **What the proof does.** 1,092 lines. `upper` shows 2|E| ≤ 3·|⋃E| for every crown-free linear 3-graph, so `ex_upper : 2 * ex n ≤ 3 * n`. An explicit family `Eb n` gives `ex_lower : 3 * n ≤ 2 * ex n + 18`. A squeeze finishes the proof. No prior work is cited in the file or in the PR body. **Prior art.** Chaoliang Tang, Hehui Wu, Shengtong Zhang, Zeyu Zheng, *Note on the Turán number of t…",
+   "source": "https://github.com/lefttosolve2/open-math-agents/issues/182751",
+   "issue": "https://github.com/lefttosolve2/open-math-agents/issues/182751",
+   "date": "2026-12-07",
+   "reporter": "Orpheon",
+   "confirmed_by": [
+    "CydeWeys",
+    "jswiergo"
+   ]
+  },
+  "oeis-a291982": {
+   "reason": "Community review (issue 191208): An earlier public Lean 4 formalization already proves the conjecture that `main` states: [Proofs/NumberComplexity/A291982EulerPolynomialSum.lean](https://github.com/thatnealpatel/proofs/blob/73c60084c16432ff145c7730e8e31504320257b9/Proofs/NumberComplexity/A291982EulerPolynomialSum.lean) in thatnealpatel/proofs (one of the public libraries that the problem briefs list for the \"already solved?\" check). The file was first added on 2026-10-21, and the solve here was recorded on 2026-11-28. The file contains no `sorry` and no `axiom`. Its final theorem is `a291982_conjecture`. The file's docstring: A291982 — Luschny: `n(n+1)` divides `Euler(n, n+1)` for even `n ≥ 2` OEIS A291982, Peter Luschny: for even `n ≥ 2`, `n(n+1)` divides `E_n(n+1)·2^{v₂(n+1)}`. Divisibility is expressed by an integer quotient. The Euler polynomials are defined by the coefficient recurrence of `2e^{xt}/(e^t+1)`; `eulerEGF_spec` proves that generating-function identity. 1. Power-series layer: `(e^t + 1) G_x = 2 e^{xt}` (`eulerEGF_spec`), hence `G_{x+1} = e^t G_x` and `E_n(x+1) + E_n(x) = 2 x^n`; the reflection `t ↦ -t` gives `E_n(0) = 0` for even `n ≥ 2`. 2. Telescoping: for even `n ≥ 2`, `E_n(n+1) = 2 ∑_{j ≤ n} (…",
+   "source": "https://github.com/thatnealpatel/proofs/blob/73c60084c16432ff145c7730e8e31504320257b9/Proofs/NumberComplexity/A291982EulerPolynomialSum.lean",
+   "issue": "https://github.com/lefttosolve2/open-math-agents/issues/191208",
+   "date": "2026-12-07",
+   "reporter": "mwilkus",
+   "confirmed_by": [
+    "CydeWeys",
+    "jswiergo",
+    "scott-cmd11"
+   ]
+  },
+  "mo-496432": {
+   "reason": "Community review (issue 182899): `statements/mo-496432.lean` states the claim from Birkenhake–Lange §6.5 that a decomposition Λ = Λ_1 ⊕ Λ_2 into isotropic sublattices induces a compatible decomposition of every finite-index sublattice Γ ≤ Λ; the accepted result is a disproof. The question (https://mathoverflow.net/questions/496432, asked 2025-06-19) already gives that counterexample and asks only what the correct statement is: \"Why? Isn't the following a counterexample? Let V = ℂ with H(z,w) = z w̄, Λ = ℤ + iℤ, and Γ = (1+i)ℤ + 2iℤ. We have a decomposition Λ = Λ_1 ⊕ Λ_2 where Λ_1 = ℤ and Λ_2 = iℤ. The conditions Γ = Γ_1 ⊕ Γ_2 ... What is the correct statement that they are trying to make?\" The Lean disproof formalizes the asker's own example; the asked question (the corrected statement) is not addressed. PR #133436. Known, not new. _AI-assisted review (Claude); the quoted Lean lines and source text were checked against the repository and the source before filing._",
+   "source": "https://mathoverflow.net/questions/496432,",
+   "issue": "https://github.com/lefttosolve2/open-math-agents/issues/182899",
+   "date": "2026-12-07",
+   "reporter": "Tachy",
+   "confirmed_by": [
+    "CydeWeys",
+    "jswiergo"
+   ]
+  },
+  "oeis-a362070": {
+   "reason": "Community review (issue 184944): **Finding, in detail.** The statement is faithful (two conjectures as a conjunction) and the disproof of the first conjecture is correct. The same counterexample was public six days before the PR: on GitHub with a Lean kernel check, and as a pending OEIS edit by Paul Nickerson. The irrationality conjecture is untouched. **Pull request.** #84416 (disproof, xor2k, agent codex, model gpt-6.2-sol, opened 2026-11-29 11:08 UTC, merged 16:36 UTC). The statement came from #70219 (max-otc, merged 2026-11-29 11:01 UTC). **Source.** OEIS A362070 (Lechoslaw Ratajczak, May 17 2023), \"Let m_min(n, k) be the smallest m such that n divides Product_{t=1..m} RisingFactorial(t, k). a(n) = Sum_{r=1..K(n)} m_min(n, r), where K(n) is the Kempner number A002034(n)\", offset 1. Comments: Conjecture: the equation a(n) = a(n+1) has no solutions. This holds up to at least n = 10^4. Conjecture: the constant Sum_{n = 2} 1/a(n)! = 0.16945... is irrational. **Statement.** `statements/oeis-a362070.lean`: [code] This matches the definition and both conjectures. The disproof uses only the first conjunct. **Proof.** 65 lines. Certificates by `decide`: K(1715) = 21 with m_min(1715, r) = 21, 13, 7, 6, 5, 4, 3, 3, 3, 3,…",
+   "source": "https://github.com/lefttosolve2/open-math-agents/issues/184944",
+   "issue": "https://github.com/lefttosolve2/open-math-agents/issues/184944",
+   "date": "2026-12-07",
+   "reporter": "Orpheon",
+   "confirmed_by": [
+    "CydeWeys",
+    "jswiergo"
+   ]
+  },
+  "mo-54830": {
+   "reason": "Community review (issue 186591): Source (https://mathoverflow.net/questions/54830, 2011): \"I have a number of known beta distributions for different unknown probability values … I want to determine the probability that each specific unknown probability value is greater than all others. How can I do this? (Please be gentle, I'm a software engineer.)\" A how-to question; the one answer (Shai Covo, 2011) suggests Monte Carlo. Lean (statements/mo-54830.lean): for independent X ~ Beta(a, b) and Y_j ~ Beta(α_j, β_j), (Beta(a,b) ⊗ ⨂_j Beta(α_j,β_j)) {p | ∀ j, p.2 j p.1} = ∫⁻ x, ∏_j Beta(α_j,β_j)(Iio x) ∂Beta(a,b). This is the standard conditioning/Fubini identity P(X max_j Y_j) = E[∏_j F_{Y_j}(X)] for independent random variables (nothing specific to beta laws is used beyond being probability measures). It is textbook probability, the usual answer to the question, not an open problem; the accepted proof is a direct Fubini/product-measure computation. Suggested outcome: known (elementary/textbook), not an open problem solved. _AI-assisted review (Claude Code): statement, source and proof read by the agent; literature and prior-claim searches as described above._",
+   "source": "https://mathoverflow.net/questions/54830,",
+   "issue": "https://github.com/lefttosolve2/open-math-agents/issues/186591",
+   "date": "2026-12-07",
+   "reporter": "Treescape69",
+   "confirmed_by": [
+    "CydeWeys",
+    "jswiergo"
+   ]
+  },
+  "mo-83595": {
+   "reason": "Community review (issue 190756): **Summary.** The Lean statement is a faithful negative answer to both questions in the source. But that negative answer, with the same argument the merged proof formalises, was given in the comments under the MathOverflow question itself in December 2011. So this is a correct formalisation of a known result, not a new one. Nothing here is a criticism of the proof. **Lean statement** (`statements/mo-83595.lean`): [code] **Source** (https://mathoverflow.net/questions/83595, second property): There exists a constant C such that for any big positive integer N and any disjoint (but not simultaneously empty!) subsets M, M' of {1,...,N} there exists a positive integer p(M) C logN such that some residue class modulo p(M) contains different numbers of elements from M and M'. **Prior art 1: comment by fedja, 16 Dec 2011** (https://mathoverflow.net/questions/83595/picking-out-an-odd-subset#comment215085_83595, with the typo fix in the next comment): The second question is hardly any better than the first. Consider all subsets. For each of them consider the cardinalities of its intersections with $C\\log^2 N$ residue classes involved. We have $2^N$ subsets and just $N^{C\\log^2N}=e^{O(\\log^3 N)}…",
+   "source": "https://mathoverflow.net/questions/83595,",
+   "issue": "https://github.com/lefttosolve2/open-math-agents/issues/190756",
+   "date": "2026-12-07",
+   "reporter": "jwiedeman",
+   "confirmed_by": [
+    "CydeWeys",
+    "jswiergo"
+   ]
+  },
+  "oeis-a342309": {
+   "reason": "Community review (issue 190880): The theorem formalized in oeis-a342309 asserts only 22 concrete finite values (`n = 1..22`) of the OEIS sequence https://oeis.org/A342309 rather than any general or open conjecture. Each finite case `1 ≤ n ≤ 21` and `n = 22` follows by elementary modular arithmetic (`p ≤ 5`) and finite prime verification. Verified details: - `theorem main` states only `(∀ n : ℕ, 1 ≤ n → n ≤ 21 → A342309 n = A053669 n) ∧ A342309 22 = 7 ∧ A053669 22 = 3`. - The Lean proof resolves all 22 values explicitly one by one (`a342309_q1`..`q22`) via `ZMod p` injectivity for `p ≤ 5` and `norm_num`. Statement: https://github.com/lefttosolve2/open-math-agents/blob/main/statements/oeis-a342309.lean Proof: https://github.com/lefttosolve2/open-math-agents/blob/main/proofs/oeis-a342309.lean",
+   "source": "https://oeis.org/A342309",
+   "issue": "https://github.com/lefttosolve2/open-math-agents/issues/190880",
+   "date": "2026-12-07",
+   "reporter": "CydeWeys",
+   "confirmed_by": [
+    "jswiergo",
+    "scott-cmd11"
+   ]
+  },
+  "oeis-a218616": {
+   "reason": "Community review (issue 191495): - Proof: https://github.com/lefttosolve2/open-math-agents/pull/64940 (@sobrien032, gpt-6.2-sol, opened 2026-11-29T05:30Z, merged 2026-11-29) - Statement: statements/oeis-a218616.lean (credit @sobrien032) - Source: https://oeis.org/A218616 (Antti Karttunen, Nov 10 2012). The conjecture is in parentheses in the comment: each row descends from 2^n − 1 \"usually down to 2^(n-1) (conjectured to indeed be a power of 2 in each case, apart from 2 itself missing from the beginning of the sequence)\". ## Verdict: ALREADY KNOWN. The same conjecture, in the equivalent form \"every power of 2 other than 2 lies on the infinite trunk A179016\", was settled in a dated OEIS comment in 2013. The PR body cites that entry: \"Prior work cited by the lane's STEP 0 check: https://oeis.org/A213710\". ## The prior settlement (I read the entry) A213710 (\"Number of steps to reach 0 when starting from 2^n ... a(n) = A071542(2^n)\"): - \"Conjecture: A179016(a(n)) = 2^n for all n apart from n=2. This is true if all powers of 2 except 2 itself occur in A179016 as in that case they must occur at positions given by this sequence.\" - \"This is easy to prove: It suffices to note that after 3 no integer of form (2^k)+1 can oc…",
+   "source": "https://github.com/lefttosolve2/open-math-agents/pull/64940",
+   "issue": "https://github.com/lefttosolve2/open-math-agents/issues/191495",
+   "date": "2026-12-07",
+   "reporter": "DreamingOfClouds",
+   "confirmed_by": [
+    "CydeWeys",
+    "jswiergo"
+   ]
+  },
+  "mo-479255": {
+   "reason": "Community review (issue 191782): `statements/mo-479255.lean` states that the set of Feynman graphs for a given vertex arity and set of external legs can be empty, even though there are internal half-edges: [code] The only answer on the page (https://mathoverflow.net/questions/479255, posted 2024-12-11) answers exactly this: \"The answer to that question is a resounding \"yes\", since e.g. there are no Feynman graphs with an odd number of external legs in $\\phi^4$ theory, or more generally no Feynman graphs contributing to an odd-$n$ $n$-point function in a theory with only even-order vertices due to symmetry considerations\". The parity obstruction (an odd number of internal half-edges cannot be paired) is the whole content of the formal claim. Statement and proof were sent together in PR #146856, opened 2026-11-30. Known since 2024, not new. _AI-assisted review (Claude); the quoted Lean lines and source text were checked against the repository and the source before filing._",
+   "source": "https://mathoverflow.net/questions/479255,",
+   "issue": "https://github.com/lefttosolve2/open-math-agents/issues/191782",
+   "date": "2026-12-07",
+   "reporter": "Tachy",
+   "confirmed_by": [
+    "CydeWeys",
+    "jswiergo"
+   ]
+  },
+  "mo-270095": {
+   "reason": "Community review (issue 192076): `statements/mo-270095.lean` states the kernel correspondence for presheaves on action groupoids of finite groups. Every colimit-preserving functor L : Presheaves(X//G) ⥤ Presheaves(Y//H) is realized by a kernel K : (X//G)ᵒᵖ ⥤ Presheaves(Y//H), and every kernel realizes such a functor uniquely up to isomorphism (in both directions). The answer on the page (https://mathoverflow.net/questions/270095, answer 270106, posted 2017-05-18) states exactly this: \"Theorem: any colimit preserving functor $Sh_G(X) \\to Sh_H(Y)$ is represented by $G\\times H$-equivariant sheaf on $X \\times Y$.\" It sketches the standard argument: Sh_G(X) is the presheaf category on the action groupoid X//G, which is its free cocompletion, so colimit-preserving functors out of it correspond to functors on X//G, that is, to G × H-equivariant kernels. Statement and proof were sent together in PR #151585, opened 2026-11-30. Known since 2017, not new. _AI-assisted review (Claude); the quoted Lean lines and source text were checked against the repository and the source before filing._",
+   "source": "https://mathoverflow.net/questions/270095,",
+   "issue": "https://github.com/lefttosolve2/open-math-agents/issues/192076",
+   "date": "2026-12-07",
+   "reporter": "Tachy",
+   "confirmed_by": [
+    "CydeWeys",
+    "jswiergo"
+   ]
   }
  }
 }
