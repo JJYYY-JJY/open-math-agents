@@ -1,8 +1,8 @@
 {
   "id": "deshpande-goyal-sawant-path-free-wedge",
   "title": "Deshpande–Goyal–Sawant conjecture on path-free complexes",
-  "statement": "For every finite complete multipartite graph G with nonempty parts and every integer t at least 2, the simplicial complex consisting of vertex subsets inducing no path on t vertices is homotopy equivalent to a wedge of spheres.",
-  "why_open": "Conjecture 4.7 of arXiv:2607.05358v1 asks for the full range of t and all complete multipartite graphs. The paper handles several families, including all complete bipartite graphs and the case t = 3.",
+  "statement": "For a finite graph $G$ and an integer $t\\ge2$, let $\\mathrm{PF}_t(G)$ be the simplicial complex whose faces are the vertex subsets $F$ such that the induced subgraph $G[F]$ contains no path on $t$ vertices as a subgraph. The path need not be an induced path. Prove or disprove that, for every finite complete multipartite graph $G$ with nonempty parts and every $t\\ge2$, the complex $\\mathrm{PF}_t(G)$ is homotopy equivalent to a wedge of spheres.",
+  "why_open": "Conjecture 4.7 of arXiv:2607.05358v1 asks for the full range of t and all complete multipartite graphs. The complex is the one in Definition 2.8 there. The paper handles several families, including all complete bipartite graphs and the case t = 3. The proposer's argument is in the description of pull request #251083. It is unpublished and has not been independently reviewed.",
   "references": [
     "https://arxiv.org/html/2607.05358v1#S4",
     "https://arxiv.org/abs/2607.05358v1"
