@@ -1,8 +1,8 @@
 {
   "id": "miura-subleading-laurent",
   "title": "Gupta's subleading Laurent coefficient for the Miura-ori flip graph",
-  "statement": "Let E_d(m,n) count the locally flat-foldable mountain-valley assignments on the m by n Miura-ori with exactly d legal single-face flips. For fixed d and m, write the two leading terms of the Laurent expansion at z=1 of the sum of E_d(m,n) z^n over n at least 2 as $4(1-z)^{-(d-1)} + c_2(m)(1-z)^{-(d-2)}$. Conjecture 11.5 asserts that $c_2(m)=-4(d-4)$ for every d at least 5 and every m at least 2. Equivalently the limit as n grows of $[E_d(m,n)-4\\binom{n+d-2}{d-2}]/n^{d-3}$ is $-4(d-4)/(d-3)!$.",
-  "why_open": "The original Conjecture 11.5 includes all fixed widths m at least 2. Its numerical verification in the paper concerns widths at least d minus 1. The two-row width is included in the stated quantifier.",
+  "statement": "Let $E_d(m,n)$ count the locally flat-foldable mountain-valley assignments on the $m\\times n$ Miura-ori with exactly $d$ legal single-face flips. For fixed $d$ and $m$, write the two leading terms of the Laurent expansion at $z=1$ of $\\sum_{n\\ge2}E_d(m,n)z^n$ as $4(1-z)^{-(d-1)}+c_2(m)(1-z)^{-(d-2)}$. Prove or disprove that $c_2(m)=-4(d-4)$ for every $d\\ge5$ and every $m\\ge3$. Equivalently, the limit as $n$ grows of $[E_d(m,n)-4\\binom{n+d-2}{d-2}]/n^{d-3}$ is $-4(d-4)/(d-3)!$.",
+  "why_open": "Conjecture 11.5 of arXiv:2607.05567v3 asserts this for every width m at least 2. At m = 2 it already fails for d = 6, as shown in the description of pull request #250185 and confirmed by an independent computation in its review, so that width is excluded here. The paper verifies the formula for d = 5 to 8 at widths m from d-1 to d+3. The computations in the review agree with it in every case tested with m from 3 to 6. No proof is known for general d and m at least 3.",
   "references": [
     "https://arxiv.org/html/2607.05567v3#S11.SS2",
     "https://arxiv.org/html/2607.05567v3#S2",
