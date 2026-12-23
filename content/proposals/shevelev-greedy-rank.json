@@ -1,8 +1,8 @@
 {
   "id": "shevelev-greedy-rank",
   "title": "Shevelev’s problem on finite greedy-subsequence ranks",
-  "statement": "Let $C$ be a subset of the positive integers with both $C$ and its complement infinite. For each positive seed $m$, set $a_m(1)=m$. For $n$ from $2$ onward, let $a_m(n)$ be the least integer above $a_m(n-1)$ that has the same membership in $C$ as $n$. The rank of $C$, when it exists, is the least $r$ such that $a_r(n)=a_m(n)$ for all sufficiently large $n$ for every $m>r$, with a threshold depending on $m$. Prove that for every bound $R$ there is such a set $C$ of finite rank at least $R$.",
-  "why_open": "Problem 1 in the comments of OEIS A159619 asks for a sequence of finite rank at least four. This proposal asks for arbitrarily large finite ranks. Shevelev's paper establishes eventual agreement for the original evil and odious examples.",
+  "statement": "Let $C$ be a subset of the positive integers with both $C$ and its complement infinite. For each positive integer $m$, set $a_m(1)=m$, and for $n\\ge2$ let $a_m(n)$ be the least integer above $a_m(n-1)$ that belongs to $C$ if and only if $n$ does. The rank of $C$, when it exists, is the least $r\\ge1$ such that all sequences $a_m$ with $m\\gt r$ eventually coincide. That is, for all $m,m'\\gt r$ one has $a_m(n)=a_{m'}(n)$ for all sufficiently large $n$, with a threshold that may depend on $m$ and $m'$. With this convention the odious numbers have rank $3$, as stated in OEIS A159619. Prove or disprove that for every $R$ there is such a set $C$ of finite rank at least $R$.",
+  "why_open": "Problem 1 in the comments of OEIS A159619 asks for a sequence of finite rank at least four. This proposal asks for arbitrarily large finite ranks, with the rank convention of that entry. Shevelev's paper establishes eventual agreement for the original evil and odious examples. The proposer's argument is in the description of pull request #221516. It is unpublished and has not been independently reviewed.",
   "references": [
     "https://oeis.org/A159619",
     "https://arxiv.org/abs/0904.2101"
