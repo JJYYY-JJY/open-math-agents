@@ -1,7 +1,7 @@
 {
   "id": "mo-515932-beatty-coverage",
   "title": "Fractional-part coverage along Beatty sequences",
-  "statement": "Let $\\alpha>2$ be irrational and $f:\\mathbb R\\to\\mathbb R$ be nonconstant and real-analytic, with least positive period $1$. Is it true that $\\overline{\\{\\{f(\\lfloor k\\alpha\\rfloor/(\\alpha\\beta))\\}:k\\in\\mathbb N\\}} = \\overline{\\{\\{f(x)\\}:x\\in\\mathbb R\\}}$ holds for only finitely many positive integers $\\beta$? The inner braces denote fractional part.",
+  "statement": "For real $x$ write $\\{x\\}=x-\\lfloor x\\rfloor\\in[0,1)$, also when $x$ is negative. Fix an irrational number $\\alpha>2$ and a nonconstant real-analytic function $f:\\mathbb R\\to\\mathbb R$ with least positive period $1$. For a positive integer $\\beta$ put\n$$\nA_\\beta=\\overline{\\left\\{\\left\\{f\\!\\left(\\frac{\\lfloor k\\alpha\\rfloor}{\\alpha\\beta}\\right)\\right\\}:k\\in\\mathbb N\\right\\}},\n\\qquad\nR=\\overline{\\left\\{\\{f(x)\\}:x\\in\\mathbb R\\right\\}},\n$$\nwhere the bars denote closure in $\\mathbb R$. Prove or disprove that, for every such pair $(\\alpha,f)$, the set of positive integers $\\beta$ with $A_\\beta=R$ is finite.",
   "why_open": "The source conjectures finiteness after giving numerical examples and asks for a proof or counterexample. Its public discussion contains no resolution of the exact conjecture.",
   "references": [
     "https://mathoverflow.net/questions/515932/finiteness-of-fractional-part-coverage-for-real-analytic-periodic-functions-alon"
